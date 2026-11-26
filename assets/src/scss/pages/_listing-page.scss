@@ -477,40 +477,4 @@
   background-color: var(--grey-200);
   border-radius: 4px;
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-
-  &.image {
-    @include image-height;
-
-    @include small-and-less {
-      flex-basis: auto;
-    }
-  }
-
-  &.terms {
-    height: 25px;
-    width: 80%;
-  }
-
-  &.title {
-    height: 25px;
-    width: 100%;
-    margin-top: $sp-1;
-  }
-
-  &.description {
-    height: 72px;
-    width: 100%;
-    margin-top: $sp-1;
-
-    @include small-and-less {
-      height: 96px;
-    }
-  }
-
-  &.author,
-  &.date {
-    height: 20px;
-    width: 100px;
-    margin-top: $sp-1;
-  }
 }
