@@ -197,6 +197,8 @@ msgid ""
 "Displays the cookies settings and control panel within P4 for editors to "
 "control their level of compliance regarding data collection."
 msgstr ""
+"يعرض إعدادات ملفات تعريف الارتباط (الكوكيز) ولوحة التحكم داخل منصة P4، مما "
+"يتيح للمحررين ضبط مستوى امتثالهم فيما يتعلق بجمع البيانات."
 
 #: assets/build/blocks/Spreadsheet/block.json:1
 #: assets/src/blocks/Spreadsheet/block.json:1
