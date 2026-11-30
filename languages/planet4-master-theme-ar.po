@@ -63,12 +63,12 @@ msgstr[5] ""
 
 #: templates/blocks/title.twig:9
 msgid "%d results found"
-msgstr ""
+msgstr "تم العثور على %d نتائج"
 
 #: templates/blocks/title.twig:13
 #, php-format
 msgid "%d search results found for %s"
-msgstr ""
+msgstr "تم العثور على %d نتيجة بحث عن %s"
 
 #: templates/page.twig:7
 #, php-format
