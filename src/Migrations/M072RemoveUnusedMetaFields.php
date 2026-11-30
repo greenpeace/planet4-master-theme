@@ -27,6 +27,7 @@ class M072RemoveUnusedMetaFields extends MigrationScript
             'background_image',
             'p4_button_title',
             'p4_button_link',
+            'p4_button_link_checkbox',
         ];
 
         $imploded_meta_keys = implode('","', $meta_keys);
