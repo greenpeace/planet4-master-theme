@@ -176,7 +176,7 @@ msgstr "مقالات"
 
 #: assets/src/blocks/CarouselHeader/CarouselControls.js:25
 msgid "Autoplay"
-msgstr ""
+msgstr "التشغيل التلقائي"
 
 #: assets/src/js/query_loop_carousel.js:116
 msgid "Back to Actions List"
