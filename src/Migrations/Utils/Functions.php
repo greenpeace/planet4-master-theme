@@ -17,7 +17,7 @@ use P4\MasterTheme\MigrationRecord;
 class Functions
 {
     /**
-     * Isolate migration of post because of Sonar
+     * Execute the migration of post.
      *
      * @param mixed $post - The post to be migrated.
      * @param WP_Block_Parser $parser - The block parser.
