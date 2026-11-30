@@ -9,12 +9,3 @@
     margin-bottom: $sp-4;
   }
 }
-
-.block-footer {
-  margin-top: $sp-1;
-  margin-bottom: 0;
-
-  @include large-and-up {
-    margin-top: $sp-2;
-  }
-}

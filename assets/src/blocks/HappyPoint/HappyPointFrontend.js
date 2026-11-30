@@ -52,7 +52,7 @@ export const HappyPointFrontend = ({
   const instanceId = 'happy-point';
 
   return (
-    <section className={`block block-footer alignfull happy-point-block-wrap ${className ?? ''}`}>
+    <section className={`block alignfull happy-point-block-wrap ${className ?? ''}`}>
       <picture>
         <img {...imgProps} loading="lazy" alt="Happy Point" />
       </picture>
