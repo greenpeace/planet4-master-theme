@@ -30,14 +30,9 @@ class M072RemoveUnusedMetaFields extends MigrationScript
             'p4_button_link_checkbox',
         ];
 
-        $imploded_meta_keys = implode('","', $meta_keys);
-
-        $sql = '
-            DELETE FROM wp_postmeta
-            WHERE meta_key IN ("' . $imploded_meta_keys . '")
-        ';
-
-        $result = $wpdb->query($wpdb->prepare($sql));
+        $imploded_meta_keys = implode(', ', array_fill(0, count($meta_keys), '%s'));
+        $sql = 'DELETE FROM wp_postmeta WHERE meta_key IN ("' . $imploded_meta_keys . '")';
+        $result = $wpdb->query($wpdb->prepare($sql, $meta_keys));
 
         if (false === $result) {
             WP_CLI::error('Migration failed: ' . $wpdb->last_error);
