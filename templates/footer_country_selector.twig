@@ -36,6 +36,8 @@
             <ul aria-label="{{ __('Sites starting with the letter .' ~ initial ~ '.', 'planet4-master-theme') }}" role="list">
                 {% for country in countries %}
                 {% set main_lang, lang_count = country.lang|first, country.lang|length %}
+                {% set current_site_url = site.link|trim('/') %}
+                {% set is_current_site = country.lang|filter(language => language.url|trim('/') == current_site_url)|length > 0 %}
                 <li role="listitem">
                     <a href="{{ main_lang.url }}"
                         {% if main_lang.locale[0] is defined %}
@@ -47,7 +49,7 @@
                         data-ga-label="n/a"
                     >
                         {{ country.name }}
-                        {% if site.name is same as('Greenpeace ' ~ country.name) %}
+                        {% if is_current_site %}
                             <span class="visually-hidden">
                                 , {{ __('current website', 'planet4-master-theme') }}
                             </span>
