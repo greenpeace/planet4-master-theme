@@ -3,8 +3,6 @@
 namespace P4\MasterTheme\Migrations\Utils;
 
 use WP_Block_Parser;
-use WP_HTML_Tag_Processor;
-use P4\MasterTheme\Blocks\PatternList;
 use P4\MasterTheme\ReportSearch\BlockReportSearch\BlockSearch;
 use P4\MasterTheme\ReportSearch\PatternReportSearch\PatternSearch;
 use P4\MasterTheme\ReportSearch\BlockReportSearch\Query\Parameters as BlockParameters;
