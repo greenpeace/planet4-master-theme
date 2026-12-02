@@ -42,7 +42,7 @@ class ShortcakeMigration
             return;
         }
 
-        $posts = self::get_posts(array_keys($mappings)); print_r($posts); print_r($mappings); //exit;
+        $posts = self::get_posts(array_keys($mappings)); /*print_r($posts);*/ print_r($mappings); //exit;
         if (empty($posts)) {
             return;
         }
@@ -62,6 +62,8 @@ class ShortcakeMigration
                     continue;
                 }
 
+                self::add_migrated_tags_meta($post->ID, $migrated_tags);
+
                 $result = wp_update_post(
                     wp_slash([
                         'ID' => $post->ID,
@@ -77,8 +79,6 @@ class ShortcakeMigration
                 if ($result === 0) {
                     throw new \Exception("Unknown error updating post #" . $post->ID); //NOSONAR
                 }
-
-                self::add_migrated_tags_meta($post->ID, $migrated_tags);
 
                 echo "Migration successful\n";
             } catch (\Throwable $e) {
@@ -350,7 +350,7 @@ class ShortcakeMigration
         $attrs = ShortcakeMappings::map_attributes($mapping, $shortcode_attrs);
 
         if (isset($mapping['build'])) {
-            return call_user_func($mapping['build'], $attrs);
+            return call_user_func($mapping['build'], $attrs, $shortcode_attrs);
         }
 
         $html = isset($mapping['markup']) ? call_user_func($mapping['markup'], $attrs) : '';
@@ -391,7 +391,14 @@ class ShortcakeMigration
             return [];
         }
 //$post_ids = [45603]; // local
-$post_ids = [18267];  // test server
+//$post_ids = [18267];  // test server
+
+// Test shortcake_text_and_image
+//$post_ids = [39402, 29835, 2244, 9490, 44710];  // local testing
+
+// Test shortcake_mixed_content_row
+//$post_ids = [36019, 536, 36034]; // local testing
+
 print_r($post_ids); //exit;
         return get_posts([
             'include' => array_map('intval', $post_ids),

@@ -21,8 +21,9 @@ namespace P4\MasterTheme\Migrations\Utils;
  *                e.g. `[self::class, 'line_breaks']` for textareas rendered as HTML.
  * - `markup`     (optional) Callable returning the block saved markup from its attributes,
  *                for blocks with a static `save`. Leave it out for dynamic blocks.
- * - `build`      (optional) Callable returning the whole parsed block from the mapped attributes,
- *                for patterns made of several blocks. `markup` is then not used.
+ * - `build`      (optional) Callable returning the whole parsed block from the mapped attributes
+ *                and the raw shortcode attributes, for patterns made of several blocks.
+ *                `markup` is then not used.
  */
 class ShortcakeMappings
 {
@@ -66,6 +67,20 @@ class ShortcakeMappings
                     'paragraph' => [self::class, 'line_breaks'],
                 ],
                 'build' => [ShortcakePatterns::class, 'side_image_with_text_and_cta'],
+            ],
+            'shortcake_mixed_content_row' => [
+                'block' => Constants::BLOCK_P4_COLUMNS,
+                'attributes' => [
+                    'title' => 'title',
+                    'subtitle' => 'subtitle',
+                    'paragraph' => 'paragraph',
+                    'image' => 'image',
+                ],
+                'formatters' => [
+                    'paragraph' => [self::class, 'line_breaks'],
+                ],
+                // The numbered column attributes are read by the build callable.
+                'build' => [ShortcakePatterns::class, 'mixed_content_row'],
             ],
         ];
     }
