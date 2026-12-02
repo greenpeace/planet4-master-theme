@@ -104,6 +104,9 @@ class Settings
             $hubspot_reverse_proxy === 'on'
         );
 
+        // Includes the Google preferred source setting.
+        $result['google_preferred_source'] = planet4_get_option('google_preferred_source') === 'on';
+
         return $result;
     }
 
