@@ -305,7 +305,7 @@ export default function ArchivePicker({view = ADMIN_VIEW}) {
           });
         }
 
-        dispatch({type: 'SET_ERROR', payload: {
+        dispatch({type: ACTIONS.SET_ERROR, payload: {
           type: ACTIONS.FETCH_IMAGES,
           error: errorMessage,
         }});
@@ -390,9 +390,9 @@ export default function ArchivePicker({view = ADMIN_VIEW}) {
 
       dispatch({type: ACTIONS.PROCESSED_IMAGES, payload: {images: payload}});
     }).catch(err => {
-      dispatch({type: 'SET_ERROR', payload: {
-        type: ACTIONS.PROCESS_IMAGES,
-        error: err.message,
+      dispatch({type: ACTIONS.SET_ERROR, payload: {
+        type: ACTIONS.FETCH_IMAGES,
+        error: err?.message ?? String(err),
       }});
     });
   };
