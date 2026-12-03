@@ -53,6 +53,7 @@ $context['social_accounts'] = $timber_post->get_social_accounts($context['footer
 Context::set_header($context, $page_meta_data, $timber_post->title);
 Context::set_og_meta_fields($context, $timber_post);
 Context::set_p4_blocks_datalayer($context, $timber_post);
+Context::set_reading_time_datalayer($context, $timber_post);
 
 if (post_password_required($timber_post->ID)) {
     $context['login_url'] = wp_login_url();

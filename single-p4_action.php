@@ -31,6 +31,7 @@ Context::set_og_meta_fields($context, $timber_post);
 Context::set_campaign_datalayer($context, $page_meta_data);
 Context::set_utm_params($context, $timber_post);
 Context::set_custom_styles($context, $page_meta_data);
+Context::set_reading_time_datalayer($context, $timber_post);
 
 $context['post'] = $timber_post;
 $context['social_accounts'] = $timber_post->get_social_accounts($context['footer_social_menu'] ?: []);
