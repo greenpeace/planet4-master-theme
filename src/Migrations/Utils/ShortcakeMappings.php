@@ -88,7 +88,18 @@ class ShortcakeMappings
                     'title' => 'title',
                     'tag_ids' => 'tag_ids',
                 ],
-                'build' => [ShortcakePatterns::class, 'posts_list'],
+                'build' => [ShortcakePatterns::class, 'article_row'],
+            ],
+            'shortcake_articles_list' => [
+                'block' => Constants::BLOCK_POSTS_LIST,
+                'attributes' => [
+                    'layout' => 'layout',
+                    'title' => 'title',
+                    'subtitle' => 'subtitle',
+                    'tag_ids' => 'tag_ids',
+                    'article_post_type' => 'article_post_type',
+                ],
+                'build' => [ShortcakePatterns::class, 'articles_list'],
             ],
         ];
     }

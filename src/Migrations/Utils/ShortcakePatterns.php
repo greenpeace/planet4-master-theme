@@ -28,20 +28,81 @@ class ShortcakePatterns
     private const COVER_CONTENT_SIZE = '1296px';
 
     /**
-     * Planet 4 Posts List block (a Query Loop variation) in its Carousel layout, with the latest posts of some tags.
-     * Same blocks as `getPostListBlockTemplate()` in `assets/src/blocks/PostsList/index.js`.
+     * Posts List layouts, see `POSTS_LISTS_LAYOUT_TYPES` in `assets/src/blocks/PostsList/index.js`.
+     */
+    private const POSTS_LIST_LAYOUTS = [
+        'list' => ['type' => 'default', 'columnCount' => 3],
+        'grid' => ['type' => 'grid', 'columnCount' => 4],
+        'carousel' => ['type' => 'flex', 'columnCount' => 8],
+    ];
+
+    /**
+     * Article Row: Posts List block in its Carousel layout, with the 8 latest posts of a tag.
      *
      * @param array $attrs `title` and `tag_ids` (comma separated post tag IDs).
      * @return array The parsed block.
      */
-    public static function posts_list(array $attrs): array
+    public static function article_row(array $attrs): array
     {
-        $title = $attrs['title'] ?? '' ?: __('Related Posts', 'planet4-master-theme-backend');
-        $tag_ids = array_values(array_filter(array_map('intval', explode(',', $attrs['tag_ids'] ?? ''))));
+        return self::posts_list('carousel', 8, $attrs['title'] ?? '', '', self::ids($attrs['tag_ids'] ?? ''));
+    }
+
+    /**
+     * Articles List: Posts List block in its List layout, with the latest posts of some tags and post types.
+     * The `simple_list` layout showed 6 posts, the other layouts 4 posts and a "Load more" button.
+     *
+     * @param array $attrs `layout`, `title`, `subtitle`, `tag_ids` (comma separated post tag IDs)
+     *                     and `article_post_type` (comma separated "p4-page-type" term IDs).
+     * @return array The parsed block.
+     */
+    public static function articles_list(array $attrs): array
+    {
+        return self::posts_list(
+            'list',
+            'simple_list' === ( $attrs['layout'] ?? '' ) ? 6 : 4,
+            $attrs['title'] ?? '',
+            self::escape($attrs['subtitle'] ?? ''),
+            self::ids($attrs['tag_ids'] ?? ''),
+            self::ids($attrs['article_post_type'] ?? '')
+        );
+    }
+
+    /**
+     * Comma separated IDs to a list of integers.
+     *
+     * @param string $ids The IDs.
+     * @return int[] The IDs.
+     */
+    private static function ids(string $ids): array
+    {
+        return array_values(array_filter(array_map('intval', explode(',', $ids))));
+    }
+
+    /**
+     * Planet 4 Posts List block (a Query Loop variation), with the latest posts.
+     * Same blocks as `getPostListBlockTemplate()` in `assets/src/blocks/PostsList/index.js`.
+     *
+     * @param string $layout One of `POSTS_LIST_LAYOUTS`.
+     * @param int    $per_page Number of posts.
+     * @param string $title The heading, "Related Posts" when empty.
+     * @param string $description The description.
+     * @param int[]  $tag_ids Post tag IDs to filter by.
+     * @param int[]  $page_type_ids "p4-page-type" term IDs to filter by.
+     * @return array The parsed block.
+     */
+    private static function posts_list(
+        string $layout,
+        int $per_page,
+        string $title,
+        string $description = '',
+        array $tag_ids = [],
+        array $page_type_ids = []
+    ): array {
+        $title = '' !== $title ? $title : __('Related Posts', 'planet4-master-theme-backend');
         $news_page = (int) get_option('page_for_posts');
 
         $query = [
-            'perPage' => 8,
+            'perPage' => $per_page,
             'pages' => 0,
             'offset' => 0,
             'postType' => Constants::POST_TYPES_POST,
@@ -56,7 +117,10 @@ class ShortcakePatterns
             'block_name' => Constants::BLOCK_POSTS_LIST,
         ];
         if (!empty($tag_ids)) {
-            $query['taxQuery'] = ['post_tag' => $tag_ids];
+            $query['taxQuery']['post_tag'] = $tag_ids;
+        }
+        if (!empty($page_type_ids)) {
+            $query['taxQuery']['p4-page-type'] = $page_type_ids;
         }
 
         $see_all_link = Functions::create_new_block(
@@ -82,14 +146,14 @@ class ShortcakePatterns
             ]
         );
 
-        $description = self::block(
+        $description_block = self::block(
             Constants::BLOCK_PARAGRAPH,
             [
                 'placeholder' => __('Enter description', 'planet4-master-theme-backend'),
                 'lock' => ['move' => true],
                 'style' => ['spacing' => ['margin' => ['top' => '24px', 'bottom' => '32px']]],
             ],
-            '<p style="margin-top:24px;margin-bottom:32px"></p>'
+            '<p style="margin-top:24px;margin-bottom:32px">' . $description . '</p>'
         );
 
         $no_results = self::block(
@@ -191,11 +255,11 @@ class ShortcakePatterns
                 'queryId' => 0,
                 'query' => $query,
                 'namespace' => Constants::BLOCK_POSTS_LIST,
-                'className' => 'posts-list p4-query-loop is-custom-layout-carousel',
-                'layout' => ['type' => 'flex', 'columnCount' => 8],
+                'className' => 'posts-list p4-query-loop is-custom-layout-' . $layout,
+                'layout' => self::POSTS_LIST_LAYOUTS[ $layout ],
             ],
-            ['<div class="wp-block-query posts-list p4-query-loop is-custom-layout-carousel">', '</div>'],
-            [$header, $description, $no_results, $post_template, $carousel_buttons, $see_all_link]
+            ['<div class="wp-block-query posts-list p4-query-loop is-custom-layout-' . $layout . '">', '</div>'],
+            [$header, $description_block, $no_results, $post_template, $carousel_buttons, $see_all_link]
         );
     }
 
