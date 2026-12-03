@@ -15,14 +15,13 @@ use P4\MasterTheme\MigrationRecord;
 class Functions
 {
     /**
-     * Execute the migration of post.
+     * Execute a post migration.
      *
      * @param mixed $post - The post to be migrated.
      * @param WP_Block_Parser $parser - The block parser.
      * @param callable $check_callback - Callback function to check if block is valid for migration.
      * @param callable $transformation_callback - Callback function to transform a block.
      * @param MigrationRecord $record - The record to log the migration results.
-     * phpcs:disable SlevomatCodingStandard.Functions.UnusedParameter -- interface implementation
      */
     private static function migrate_post(
         $post,
@@ -96,15 +95,14 @@ class Functions
     /**
      * Execute a block or pattern migration.
      *
-     * @param string $block_name - The name of the block to be migrated.
+     * @param string $block_or_pattern_name - The name of the block to be migrated.
      * @param callable $check_callback - Callback function to check if block is valid for migration.
      * @param callable $transformation_callback - Callback function to transform a block.
      * @param MigrationRecord $record - The record to log the migration results.
-     * phpcs:disable SlevomatCodingStandard.Functions.UnusedParameter -- interface implementation
      */
     public static function execute_migration(
         mixed $posts,
-        string $block_name,
+        string $block_or_pattern_name,
         callable $check_callback,
         callable $transformation_callback,
         ?MigrationRecord $record = null,
@@ -115,7 +113,7 @@ class Functions
         }
 
         try {
-            echo $block_name . " migration in progress...\n"; // phpcs:ignore
+            echo $block_or_pattern_name . " migration in progress...\n"; // phpcs:ignore
 
             $parser = new WP_Block_Parser();
 
@@ -137,12 +135,12 @@ class Functions
             // Remove the global variable to skip the post title requirement.
             unset($GLOBALS['p4_skip_require_post_title']);
         } catch (\Throwable $e) {
-            echo "Migration wasn't executed for block: ", $block_name ?? 'unknown', "\n";
+            echo "Migration wasn't executed for block or pattern: ", $block_or_pattern_name ?? 'unknown', "\n";
             echo $e->getMessage(), "\n";
 
             if ($record) {
                 $record->add_log(
-                    "Block: " . $block_name ?? 'unknown' . " Error: " . $e->getMessage()
+                    "Block/Pattern: " . $block_or_pattern_name ?? 'unknown' . " Error: " . $e->getMessage()
                 );
             }
         }
@@ -156,7 +154,6 @@ class Functions
      * @param callable $check_callback - Callback function to check if block is valid for migration.
      * @param callable $transformation_callback - Callback function to transform a block.
      * @param MigrationRecord $record - The record to log the migration results.
-     * phpcs:disable SlevomatCodingStandard.Functions.UnusedParameter -- interface implementation
      */
     public static function execute_block_migration(
         string $block_name,
@@ -187,7 +184,6 @@ class Functions
      * @param callable $check_callback - Callback function to check if pattern is valid for migration.
      * @param callable $transformation_callback - Callback function to transform a pattern.
      * @param MigrationRecord $record - The record to log the migration results.
-     * phpcs:disable SlevomatCodingStandard.Functions.UnusedParameter -- interface implementation
      */
     public static function execute_pattern_migration(
         string $pattern_name,
