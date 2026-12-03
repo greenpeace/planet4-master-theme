@@ -82,6 +82,14 @@ class ShortcakeMappings
                 // The numbered column attributes are read by the build callable.
                 'build' => [ShortcakePatterns::class, 'mixed_content_row'],
             ],
+            'shortcake_article_row' => [
+                'block' => Constants::BLOCK_POSTS_LIST,
+                'attributes' => [
+                    'title' => 'title',
+                    'tag_ids' => 'tag_ids',
+                ],
+                'build' => [ShortcakePatterns::class, 'posts_list'],
+            ],
         ];
     }
 

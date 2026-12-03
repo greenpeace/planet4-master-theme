@@ -28,6 +28,195 @@ class ShortcakePatterns
     private const COVER_CONTENT_SIZE = '1296px';
 
     /**
+     * Planet 4 Posts List block (a Query Loop variation) in its Carousel layout, with the latest posts of some tags.
+     * Same blocks as `getPostListBlockTemplate()` in `assets/src/blocks/PostsList/index.js`.
+     *
+     * @param array $attrs `title` and `tag_ids` (comma separated post tag IDs).
+     * @return array The parsed block.
+     */
+    public static function posts_list(array $attrs): array
+    {
+        $title = $attrs['title'] ?? '' ?: __('Related Posts', 'planet4-master-theme-backend');
+        $tag_ids = array_values(array_filter(array_map('intval', explode(',', $attrs['tag_ids'] ?? ''))));
+        $news_page = (int) get_option('page_for_posts');
+
+        $query = [
+            'perPage' => 8,
+            'pages' => 0,
+            'offset' => 0,
+            'postType' => Constants::POST_TYPES_POST,
+            'order' => 'desc',
+            'orderBy' => 'date',
+            'author' => '',
+            'search' => '',
+            'exclude' => [],
+            'sticky' => '',
+            'inherit' => false,
+            'postIn' => [],
+            'block_name' => Constants::BLOCK_POSTS_LIST,
+        ];
+        if (!empty($tag_ids)) {
+            $query['taxQuery'] = ['post_tag' => $tag_ids];
+        }
+
+        $see_all_link = Functions::create_new_block(
+            Constants::BLOCK_NAV_LINK,
+            $news_page ? [
+                'label' => __('See all posts', 'planet4-master-theme'),
+                'url' => get_permalink($news_page),
+                'className' => 'see-all-link',
+            ] : ['className' => 'd-none']
+        );
+
+        $header = self::block(
+            Constants::BLOCK_GROUP,
+            ['layout' => ['type' => 'flex', 'justifyContent' => 'space-between']],
+            ['<div class="wp-block-group">', '</div>'],
+            [
+                self::block(
+                    Constants::BLOCK_HEADING,
+                    ['lock' => ['move' => true]],
+                    '<h2 class="wp-block-heading">' . $title . '</h2>'
+                ),
+                $see_all_link,
+            ]
+        );
+
+        $description = self::block(
+            Constants::BLOCK_PARAGRAPH,
+            [
+                'placeholder' => __('Enter description', 'planet4-master-theme-backend'),
+                'lock' => ['move' => true],
+                'style' => ['spacing' => ['margin' => ['top' => '24px', 'bottom' => '32px']]],
+            ],
+            '<p style="margin-top:24px;margin-bottom:32px"></p>'
+        );
+
+        $no_results = self::block(
+            Constants::BLOCK_QUERY_NO_RESULTS,
+            [],
+            ['', ''],
+            [
+                self::block(
+                    Constants::BLOCK_PARAGRAPH,
+                    [],
+                    '<p>' . self::escape(__('No posts found. (This default text can be edited)', 'planet4-master-theme-backend')) . '</p>'
+                ),
+            ]
+        );
+
+        $post_template = self::block(
+            Constants::BLOCK_POST_TEMPLATE,
+            ['lock' => ['move' => true, 'remove' => true]],
+            ['', ''],
+            [
+                self::block(
+                    Constants::BLOCK_CORE_COLUMNS,
+                    [],
+                    ['<div class="wp-block-columns">', '</div>'],
+                    [
+                        Functions::create_new_block(Constants::BLOCK_FEAT_IMAGE, ['isLink' => true]),
+                        self::block(
+                            Constants::BLOCK_GROUP,
+                            [],
+                            ['<div class="wp-block-group">', '</div>'],
+                            [
+                                self::block(
+                                    Constants::BLOCK_GROUP,
+                                    ['layout' => ['type' => 'flex']],
+                                    ['<div class="wp-block-group">', '</div>'],
+                                    [
+                                        Functions::create_new_block(
+                                            Constants::P4_OTHER_BLOCKS['breadcrumb'],
+                                            ['post_type' => 'posts']
+                                        ),
+                                        Functions::create_new_block(
+                                            Constants::BLOCK_TERMS,
+                                            ['term' => 'post_tag', 'separator' => ' ']
+                                        ),
+                                    ]
+                                ),
+                                Functions::create_new_block(Constants::BLOCK_TITLE, ['level' => 3, 'isLink' => true]),
+                                Functions::create_new_block(Constants::BLOCK_EXCERPT),
+                                self::block(
+                                    Constants::BLOCK_GROUP,
+                                    ['className' => 'posts-list-meta'],
+                                    ['<div class="wp-block-group posts-list-meta">', '</div>'],
+                                    [
+                                        Functions::create_new_block(Constants::BLOCK_AUTHOR, ['isLink' => true]),
+                                        Functions::create_new_block(
+                                            Constants::BLOCK_DATE,
+                                            [
+                                                'metadata' => [
+                                                    'bindings' => [
+                                                        'datetime' => [
+                                                            'source' => 'core/post-data',
+                                                            'args' => ['field' => 'date'],
+                                                        ],
+                                                    ],
+                                                ],
+                                            ]
+                                        ),
+                                    ]
+                                ),
+                            ]
+                        ),
+                    ]
+                ),
+            ]
+        );
+
+        $carousel_buttons = self::block(
+            Constants::BLOCK_BUTTONS,
+            [
+                'lock' => ['move' => true],
+                'className' => 'carousel-controls',
+                'layout' => [
+                    'type' => 'flex',
+                    'justifyContent' => 'space-between',
+                    'orientation' => 'horizontal',
+                    'flexWrap' => 'nowrap',
+                ],
+            ],
+            ['<div class="wp-block-buttons carousel-controls">', '</div>'],
+            [
+                self::carousel_button('carousel-control-prev', __('Previous Carousel Slide', 'planet4-master-theme-backend')),
+                self::carousel_button('carousel-control-next', __('Next Carousel Slide', 'planet4-master-theme-backend')),
+            ]
+        );
+
+        return self::block(
+            Constants::BLOCK_QUERY,
+            [
+                'queryId' => 0,
+                'query' => $query,
+                'namespace' => Constants::BLOCK_POSTS_LIST,
+                'className' => 'posts-list p4-query-loop is-custom-layout-carousel',
+                'layout' => ['type' => 'flex', 'columnCount' => 8],
+            ],
+            ['<div class="wp-block-query posts-list p4-query-loop is-custom-layout-carousel">', '</div>'],
+            [$header, $description, $no_results, $post_template, $carousel_buttons, $see_all_link]
+        );
+    }
+
+    /**
+     * Posts List carousel button.
+     *
+     * @param string $classname The button class name.
+     * @param string $text The button text.
+     * @return array The parsed block.
+     */
+    private static function carousel_button(string $classname, string $text): array
+    {
+        return self::block(
+            Constants::BLOCK_SINGLE_BUTTON,
+            ['tagName' => 'button', 'className' => $classname],
+            '<div class="wp-block-button ' . $classname . '"><button type="button" class="wp-block-button__link wp-element-button">'
+                . self::escape($text) . '</button></div>'
+        );
+    }
+
+    /**
      * Mixed Content Row: Planet 4 Columns block(s), in a Cover block with the background photo, if any.
      *
      * The title goes to the first Columns block title, the subtitle and paragraph to its description.
