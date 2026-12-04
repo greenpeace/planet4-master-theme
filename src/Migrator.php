@@ -73,6 +73,7 @@ use P4\MasterTheme\Migrations\M069RemoveMandatoryImageAltTextFeature;
 use P4\MasterTheme\Migrations\M070UpdateCarouselHeaderFirstImage;
 use P4\MasterTheme\Migrations\M071MigrateAccordionBlock;
 use P4\MasterTheme\Migrations\M072RemoveUnusedMetaFields;
+use P4\MasterTheme\Migrations\M074MigrateHighlightedCtaPattern;
 
 /**
  * Run any new migration scripts and record results in the log.
@@ -163,6 +164,7 @@ class Migrator
             M070UpdateCarouselHeaderFirstImage::class,
             M071MigrateAccordionBlock::class,
             M072RemoveUnusedMetaFields::class,
+            M074MigrateHighlightedCtaPattern::class,
         ];
 
         // Loop migrations and run those that haven't run yet.
