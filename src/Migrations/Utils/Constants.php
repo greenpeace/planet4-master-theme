@@ -36,8 +36,11 @@ class Constants
 
     // P4 Patterns
     public const BLOCK_PATTERN_HIGHLIGHTED_CTA = self::PREFIX_P4_PATTERNS . '/highlighted-cta';
+    public const BLOCK_TEMPLATE_REALITY_CHECK = self::PREFIX_P4_BLOCK_TEMPLATES . '/reality-check';
 
     // Wordpress core blocks
+     // P4 Patterns
+    public const BLOCK_PATTERN_REALITY_CHECK = self::PREFIX_P4_PATTERNS . '/reality-check';
     public const BLOCK_EMBED = self::PREFIX_CORE_BLOCKS . '/embed';
     public const BLOCK_AUDIO = self::PREFIX_CORE_BLOCKS . '/audio';
     public const BLOCK_VIDEO = self::PREFIX_CORE_BLOCKS . '/video';
