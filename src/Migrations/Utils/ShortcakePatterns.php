@@ -33,6 +33,21 @@ class ShortcakePatterns
     private const BIG_CAROUSEL_MAX_ITEMS = 8;
 
     /**
+     * Highest milestone number of the Milestones shortcake.
+     */
+    private const MILESTONES_MAX = 35;
+
+    /**
+     * Shown after the date of an achieved milestone.
+     */
+    private const MILESTONE_ACHIEVED_TICK = '✓';
+
+    /**
+     * Class of the tick of an achieved milestone, for styling.
+     */
+    private const MILESTONE_ACHIEVED_CLASS = 'milestone-achieved';
+
+    /**
      * Posts List layouts, see `POSTS_LISTS_LAYOUT_TYPES` in `assets/src/blocks/PostsList/index.js`.
      */
     private const POSTS_LIST_LAYOUTS = [
@@ -498,6 +513,97 @@ class ShortcakePatterns
             ],
             $inner_blocks
         );
+    }
+
+    /**
+     * Milestones: a Group with 2 columns, the title and paragraph in the first one,
+     * and in the second one a Group of milestones, each one a Group with its date
+     * (followed by a tick when achieved) and its paragraph.
+     * Like the shortcake template, milestones without a paragraph are left out.
+     *
+     * @param array $attrs `title` and `paragraph`.
+     * @param array $shortcode_attrs The shortcode attributes, with `date_milestone_N`,
+     *                               `paragraph_milestone_N` and `achieved_milestone_N`.
+     * @return array The parsed block.
+     */
+    public static function milestones(array $attrs, array $shortcode_attrs): array
+    {
+        $intro = [];
+        if (!empty($attrs['title'])) {
+            $intro[] = self::block(
+                Constants::BLOCK_HEADING,
+                [],
+                '<h2 class="wp-block-heading">' . self::escape($attrs['title']) . '</h2>'
+            );
+        }
+        if (!empty($attrs['paragraph'])) {
+            $intro[] = self::paragraph(wp_kses_post($attrs['paragraph']));
+        }
+
+        $milestones = [];
+        for ($i = 1; $i <= self::MILESTONES_MAX; $i++) {
+            $text = trim($shortcode_attrs[ 'paragraph_milestone_' . $i ] ?? '');
+            if ('' === $text) {
+                continue;
+            }
+            $date = trim($shortcode_attrs[ 'date_milestone_' . $i ] ?? '');
+            $achieved = 'true' === trim($shortcode_attrs[ 'achieved_milestone_' . $i ] ?? '');
+
+            $date_html = implode(' ', array_filter([
+                '' !== $date ? '<strong>' . self::escape($date) . '</strong>' : '',
+                $achieved
+                    ? '<span class="' . self::MILESTONE_ACHIEVED_CLASS . '">' . self::MILESTONE_ACHIEVED_TICK . '</span>'
+                    : '',
+            ]));
+
+            $inner_blocks = [];
+            if ('' !== $date_html) {
+                $inner_blocks[] = self::paragraph($date_html);
+            }
+            $inner_blocks[] = self::paragraph(wp_kses_post($text));
+            $milestones[] = self::group($inner_blocks);
+        }
+
+        $columns = [self::column($intro)];
+        if (!empty($milestones)) {
+            $columns[] = self::column([self::group($milestones)]);
+        }
+
+        return self::group([
+            self::block(
+                Constants::BLOCK_CORE_COLUMNS,
+                [],
+                ['<div class="wp-block-columns">', '</div>'],
+                $columns
+            ),
+        ]);
+    }
+
+    /**
+     * Column block.
+     *
+     * @param array $inner_blocks The inner blocks.
+     * @return array The parsed block.
+     */
+    private static function column(array $inner_blocks): array
+    {
+        return self::block(
+            Constants::BLOCK_SINGLE_COLUMN,
+            [],
+            ['<div class="wp-block-column">', '</div>'],
+            $inner_blocks
+        );
+    }
+
+    /**
+     * Paragraph block.
+     *
+     * @param string $html The paragraph content, already escaped.
+     * @return array The parsed block.
+     */
+    private static function paragraph(string $html): array
+    {
+        return self::block(Constants::BLOCK_PARAGRAPH, [], '<p>' . $html . '</p>');
     }
 
     /**

@@ -111,6 +111,15 @@ class ShortcakeMappings
                 ],
                 'build' => [ShortcakePatterns::class, 'big_carousel_manual_selection'],
             ],
+            'shortcake_milestones' => [
+                'block' => Constants::BLOCK_GROUP,
+                'attributes' => [
+                    'title' => 'title',
+                    'paragraph' => 'paragraph',
+                ],
+                // The numbered milestone attributes are read by the build callable.
+                'build' => [ShortcakePatterns::class, 'milestones'],
+            ],
         ];
     }
 
