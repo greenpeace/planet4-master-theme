@@ -108,6 +108,9 @@ class BlockSettings
     // https://github.com/WordPress/gutenberg/blob/trunk/lib/blocks.php.
     private const WORDPRESS_BLOCKS = [
         self::CORE_BLOCKS_PREFIX . '/accordion',
+        self::CORE_BLOCKS_PREFIX . '/accordion-heading',
+        self::CORE_BLOCKS_PREFIX . '/accordion-item',
+        self::CORE_BLOCKS_PREFIX . '/accordion-panel',
         self::CORE_BLOCKS_PREFIX . '/audio',
         self::CORE_BLOCKS_PREFIX . '/video',
         self::CORE_BLOCKS_PREFIX . '/block',
