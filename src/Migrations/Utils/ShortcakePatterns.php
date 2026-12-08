@@ -28,6 +28,11 @@ class ShortcakePatterns
     private const COVER_CONTENT_SIZE = '1296px';
 
     /**
+     * Most posts shown by the Big Carousel Manual Selection shortcake.
+     */
+    private const BIG_CAROUSEL_MAX_ITEMS = 8;
+
+    /**
      * Posts List layouts, see `POSTS_LISTS_LAYOUT_TYPES` in `assets/src/blocks/PostsList/index.js`.
      */
     private const POSTS_LIST_LAYOUTS = [
@@ -68,6 +73,42 @@ class ShortcakePatterns
     }
 
     /**
+     * Big Carousel Manual Selection: Posts List block in its Carousel layout, with the selected posts
+     * in their selected order (the "Manual override" of the Posts List block).
+     *
+     * The Posts List block only lists posts, so selected pages are left out of the selection.
+     * When only pages were selected, they are kept so that the block lists nothing,
+     * rather than the latest posts.
+     *
+     * @param array $attrs `title`, `subtitle`, `paragraph` and `carousel_item_ids` (comma separated post IDs).
+     * @return array The parsed block.
+     */
+    public static function big_carousel_manual_selection(array $attrs): array
+    {
+        $ids = array_slice(self::ids($attrs['carousel_item_ids'] ?? ''), 0, self::BIG_CAROUSEL_MAX_ITEMS);
+        $post_ids = array_values(array_filter(
+            $ids,
+            fn (int $id) => Constants::POST_TYPES_POST === get_post_type($id)
+        ));
+        $post_in = $post_ids ?: $ids;
+
+        $description = implode('<br>', array_filter([
+            wp_kses_post($attrs['subtitle'] ?? ''),
+            wp_kses_post($attrs['paragraph'] ?? ''),
+        ]));
+
+        return self::posts_list(
+            'carousel',
+            count($post_in) ?: self::BIG_CAROUSEL_MAX_ITEMS,
+            wp_kses_post($attrs['title'] ?? ''),
+            $description,
+            [],
+            [],
+            $post_in
+        );
+    }
+
+    /**
      * Comma separated IDs to a list of integers.
      *
      * @param string $ids The IDs.
@@ -88,6 +129,7 @@ class ShortcakePatterns
      * @param string $description The description.
      * @param int[]  $tag_ids Post tag IDs to filter by.
      * @param int[]  $page_type_ids "p4-page-type" term IDs to filter by.
+     * @param int[]  $post_in Post IDs to list in this order, instead of the latest posts ("Manual override").
      * @return array The parsed block.
      */
     private static function posts_list(
@@ -96,7 +138,8 @@ class ShortcakePatterns
         string $title,
         string $description = '',
         array $tag_ids = [],
-        array $page_type_ids = []
+        array $page_type_ids = [],
+        array $post_in = []
     ): array {
         $title = '' !== $title ? $title : __('Related Posts', 'planet4-master-theme-backend');
         $news_page = (int) get_option('page_for_posts');
@@ -113,7 +156,7 @@ class ShortcakePatterns
             'exclude' => [],
             'sticky' => '',
             'inherit' => false,
-            'postIn' => [],
+            'postIn' => $post_in,
             'block_name' => Constants::BLOCK_POSTS_LIST,
         ];
         if (!empty($tag_ids)) {

@@ -101,6 +101,16 @@ class ShortcakeMappings
                 ],
                 'build' => [ShortcakePatterns::class, 'articles_list'],
             ],
+            'shortcake_big_carousel_manual_selection' => [
+                'block' => Constants::BLOCK_POSTS_LIST,
+                'attributes' => [
+                    'title' => 'title',
+                    'subtitle' => 'subtitle',
+                    'paragraph' => 'paragraph',
+                    'carousel_item_ids' => 'carousel_item_ids',
+                ],
+                'build' => [ShortcakePatterns::class, 'big_carousel_manual_selection'],
+            ],
         ];
     }
 
