@@ -18,7 +18,8 @@ export const getHeadingsFromDom = selectedLevels => {
     .filter(heading => (
       !heading.closest('.table-of-contents-block') &&
       !heading.closest('.secondary-navigation-block') &&
-      !heading.closest('.wp-block-accordion-item')
+      !heading.classList.contains('wp-block-accordion-heading') &&
+      !heading.classList.contains('wp-block-post-title')
     ))
     .map(heading => {
       const levelConfig = selectedLevels.find(
