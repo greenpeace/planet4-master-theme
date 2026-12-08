@@ -222,8 +222,12 @@ add_filter(
  */
 add_filter(
     'block_editor_settings_all',
-    function (array $editor_settings, WP_Block_Editor_Context $block_editor_context) {
-        if (isset($block_editor_context->post) && 'post' !== $block_editor_context->post->post_type) {
+    function (array $editor_settings, WP_Block_Editor_Context|string $block_editor_context) {
+        if (
+            $block_editor_context instanceof WP_Block_Editor_Context
+            && isset($block_editor_context->post)
+            && 'post' !== $block_editor_context->post->post_type
+        ) {
             $editor_settings['__experimentalFeatures']['layout']['contentSize'] = '1320px';
         }
 

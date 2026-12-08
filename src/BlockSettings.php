@@ -171,17 +171,17 @@ class BlockSettings
      * Allowed block types based on post type
      *
      * @param array|bool  $allowed_block_types array of allowed block types.
-     * @param object $context Current editor context.
+     * @param object|string $context Current editor context or post type.
      *
      * @return array|bool Array with allowed types, or true if all blocks are allowed.
      */
     // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter.UnusedParameter
-    public function set_allowed_block_types(array|bool $allowed_block_types, object $context)
+    public function set_allowed_block_types(array|bool $allowed_block_types, object|string $context)
     {
         if (Features::is_active(self::ALL_BLOCKS_FEATURE)) {
             return true;
         }
-        $post_type = $context->post ? $context->post->post_type : null;
+        $post_type = is_string($context) ? $context : ($context->post ? $context->post->post_type : null);
 
         $page_block_types = array_merge(
             self::PAGE_BLOCK_TYPES,
