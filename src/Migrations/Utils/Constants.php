@@ -29,6 +29,7 @@ class Constants
     public const CAROUSEL_HEADER = self::PREFIX_P4_BLOCKS . '/carousel-header';
     public const BLOCK_GALLERY = self::PREFIX_P4_BLOCKS . '/gallery';
     public const P4_ACCORDION_BLOCK = self::PREFIX_P4_BLOCKS . '/accordion';
+    public const P4_TIMELINE_BLOCK = self::PREFIX_P4_BLOCKS . '/timeline';
 
     // P4 Block Templates
     public const BLOCK_TEMPLATE_QUICK_LINKS = self::PREFIX_P4_BLOCK_TEMPLATES . '/quick-links';

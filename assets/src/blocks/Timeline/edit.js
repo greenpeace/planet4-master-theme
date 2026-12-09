@@ -5,7 +5,7 @@ import {getUniqueId} from '../../functions/getUniqueId';
 import {getAllBlocks} from '../../functions/getAllBlocks';
 
 const {InspectorControls, RichText} = wp.blockEditor;
-const {PanelBody, Tooltip} = wp.components;
+const {PanelBody, Tooltip, SelectControl} = wp.components;
 import {select} from '@wordpress/data';
 const {debounce} = wp.compose;
 const {useCallback, useState, useEffect} = wp.element;
@@ -26,10 +26,17 @@ const isTimelineIdReserved = timelineId => {
   );
 };
 
+const SORT_OPTIONS = [
+  {label: __('Ascending', 'planet4-master-theme-backend'), value: 'asc'},
+  {label: __('Descending', 'planet4-master-theme-backend'), value: 'desc'},
+];
+
 const renderEdit = (
   sheetURL,
   setSheetURL,
-  debounceSheetURLUpdate
+  debounceSheetURLUpdate,
+  sortOrder,
+  onSortOrderChange
 ) => (
   <InspectorControls>
     <PanelBody title={__('Settings', 'planet4-master-theme-backend')}>
@@ -45,6 +52,12 @@ const renderEdit = (
 
       <URLDescriptionHelp />
 
+      <SelectControl
+        label={__('Sort Order', 'planet4-master-theme-backend')}
+        value={sortOrder}
+        options={SORT_OPTIONS}
+        onChange={onSortOrderChange}
+      />
     </PanelBody>
     <PanelBody title={__('Learn more about this block', 'planet4-master-theme-backend')} initialOpen={false}>
       <p className="components-base-control__help">
@@ -109,7 +122,7 @@ export const TimelineEditor = ({isSelected, attributes, setAttributes}) => {
     <>
       {renderView(attributes, toAttribute)}
       {isSelected &&
-        renderEdit(sheetURL, setSheetURL, debounceSheetURLUpdate)
+        renderEdit(sheetURL, setSheetURL, debounceSheetURLUpdate, attributes.sort_order, toAttribute('sort_order'))
       }
     </>
   );
