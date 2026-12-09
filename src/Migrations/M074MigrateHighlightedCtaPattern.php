@@ -65,8 +65,7 @@ class M074MigrateHighlightedCtaPattern extends MigrationScript
     }
 
     /**
-     * Modigfy heading level in block.
-     * Change level 3 to 2.
+     * Modify heading level in block from 3 to 2.
      *
      * @param array $blocks - block data array.
      * @return array - The transformed blocks.
