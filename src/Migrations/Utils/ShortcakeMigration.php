@@ -42,7 +42,10 @@ class ShortcakeMigration
             return;
         }
 
-        $posts = self::get_posts(array_keys($mappings)); /*print_r($posts);*/ print_r($mappings); //exit;
+        $posts = self::get_posts(array_keys($mappings));
+
+        print_r($mappings); //TODO: Added for testing & debugging purpose,remove it afterwards.
+
         if (empty($posts)) {
             return;
         }
@@ -390,16 +393,9 @@ class ShortcakeMigration
         if (empty($post_ids)) {
             return [];
         }
-//$post_ids = [45603]; // local
-//$post_ids = [18267];  // test server
 
-// Test shortcake_text_and_image
-//$post_ids = [39402, 29835, 2244, 9490, 44710];  // local testing
+        print_r($post_ids); //TODO: added for debugging purpose, remove it afterward.
 
-// Test shortcake_mixed_content_row
-//$post_ids = [36019, 536, 36034]; // local testing
-
-print_r($post_ids); //exit;
         return get_posts([
             'include' => array_map('intval', $post_ids),
             'post_type' => 'any',
