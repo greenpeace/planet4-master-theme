@@ -190,7 +190,6 @@ final class Loader
     public static function add_blocks(): void
     {
         new MasterBlocks();//NOSONAR
-        new Blocks\Accordion();//NOSONAR
         new Blocks\Others();//NOSONAR
         Blocks\Register::register();
         self::load_block_rest_service();

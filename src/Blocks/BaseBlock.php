@@ -36,7 +36,7 @@ abstract class BaseBlock
     }
 
     /**
-     * Returns the block name with its namespace prefix, e.g.: planet4-blocks/accordion.
+     * Returns the block name with its namespace prefix, e.g.: planet4-blocks/timeline.
      */
     public static function get_full_block_name(): string
     {
