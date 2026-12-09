@@ -52,8 +52,6 @@ module.exports = (env, argv) => {
       frontendIndex: './assets/src/frontendIndex.js',
       editorIndex: './assets/src/editorIndex.js',
       GalleryScript: './assets/src/blocks/Gallery/GalleryScript.js',
-      AccordionScript: './assets/src/blocks/Accordion/AccordionScript.js',
-      AccordionEditorScript: './assets/src/blocks/Accordion/AccordionEditorScript.js',
       TimelineEditorStyle: './assets/src/scss/blocks/Timeline/TimelineEditorStyle.scss',
       ...getBlocksEntries(),
     },
