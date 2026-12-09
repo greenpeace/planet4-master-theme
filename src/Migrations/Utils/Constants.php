@@ -9,6 +9,7 @@ class Constants
 {
     private const PREFIX_P4_BLOCKS = 'planet4-blocks';
     private const PREFIX_P4_BLOCK_TEMPLATES = 'planet4-block-templates';
+    private const PREFIX_P4_PATTERNS = 'p4';
     private const PREFIX_CORE_BLOCKS = 'core';
 
     public const POSTS_LIST = 'posts-list';
@@ -31,6 +32,10 @@ class Constants
 
     // P4 Block Templates
     public const BLOCK_TEMPLATE_QUICK_LINKS = self::PREFIX_P4_BLOCK_TEMPLATES . '/quick-links';
+    public const BLOCK_TEMPLATE_HIGHLIGHTED_CTA = self::PREFIX_P4_BLOCK_TEMPLATES . '/highlighted-cta';
+
+    // P4 Patterns
+    public const BLOCK_PATTERN_HIGHLIGHTED_CTA = self::PREFIX_P4_PATTERNS . '/highlighted-cta';
 
     // Wordpress core blocks
     public const BLOCK_EMBED = self::PREFIX_CORE_BLOCKS . '/embed';

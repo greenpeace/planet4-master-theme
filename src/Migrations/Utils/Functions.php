@@ -978,4 +978,38 @@ class Functions
             $html
         );
     }
+
+    /**
+     * Replace the level of heading and update inner content and HTML
+     * @param array $block - A block data array.
+     * @param int $from_heading_level - The level to replace.
+     * @param int $to_heading_level - The new level.
+     * @return array - The transformed block.
+     */
+    public static function replace_heading_level(array &$block, int $from_heading_level, int $to_heading_level): array
+    {
+        $block['attrs']['level'] = $to_heading_level;
+
+        // Replace both heading levels. The open and close tags.
+        $patterns = [
+            '/<h' . $from_heading_level . '\b/i',
+            '/<\/h' . $from_heading_level . '>/i',
+        ];
+        $replacements = [
+            '<h' . $to_heading_level,
+            '</h' . $to_heading_level . '>',
+        ];
+
+        $block['innerHTML'] = preg_replace($patterns, $replacements, $block['innerHTML'] ?? '') ?? $block['innerHTML'];
+
+        if (isset($block['innerContent'][0]) && is_string($block['innerContent'][0])) {
+            $block['innerContent'][0] = preg_replace(
+                $patterns,
+                $replacements,
+                $block['innerContent'][0]
+            ) ?? $block['innerContent'][0];
+        }
+
+        return $block;
+    }
 }
