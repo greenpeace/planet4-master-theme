@@ -6,7 +6,7 @@ use P4\MasterTheme\MigrationRecord;
 use P4\MasterTheme\MigrationScript;
 
 /**
- * Migrate Patterns.
+ * Migrate Reality Check Pattern.
  */
 class M074MigrateRealityCheckPattern extends MigrationScript
 {
