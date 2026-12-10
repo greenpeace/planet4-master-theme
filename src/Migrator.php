@@ -74,7 +74,7 @@ use P4\MasterTheme\Migrations\M070UpdateCarouselHeaderFirstImage;
 use P4\MasterTheme\Migrations\M071MigrateAccordionBlock;
 use P4\MasterTheme\Migrations\M072RemoveUnusedMetaFields;
 use P4\MasterTheme\Migrations\M073MigrateHighlightedCtaPattern;
-use P4\MasterTheme\Migrations\M073MigrateRealityCheckPattern;
+use P4\MasterTheme\Migrations\M074MigrateRealityCheckPattern;
 
 /**
  * Run any new migration scripts and record results in the log.
@@ -166,7 +166,7 @@ class Migrator
             M071MigrateAccordionBlock::class,
             M072RemoveUnusedMetaFields::class,
             M073MigrateHighlightedCtaPattern::class,
-            M073MigrateRealityCheckPattern::class,
+            M074MigrateRealityCheckPattern::class,
         ];
 
         // Loop migrations and run those that haven't run yet.
