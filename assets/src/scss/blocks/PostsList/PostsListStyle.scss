@@ -49,7 +49,6 @@
 
   .taxonomy-post_tag {
     @include render-bullet();
-    word-break: break-all;
 
     a {
       margin-inline-end: $sp-x;
@@ -124,9 +123,13 @@
       margin-top: -$sp-5;
     }
 
-    .carousel-item-wrapper li {
-      height: $posts-list-container-height;
-      list-style: none;
+    .carousel-item-wrapper {
+      padding-inline-start: 0;
+
+      li {
+        height: $posts-list-container-height;
+        list-style: none;
+      }
     }
 
     // We don't show tags in this layout because they often break the design.
@@ -189,7 +192,7 @@
       margin-bottom: $sp-1;
       font-size: var(--font-size-m--font-family-secondary);
       @include clamp-text(3);
-      word-break: break-word;
+      overflow-wrap: anywhere;
 
       @include large-and-up {
         line-height: 1.5;
@@ -271,7 +274,6 @@
       width: fit-content;
       max-width: 50%;
       flex-shrink: 0;
-      word-break: break-all;
       @include clamp-text(1);
     }
   }
@@ -309,8 +311,6 @@
     .wp-block-post-terms a {
       @include clamp-text(1);
 
-      overflow-wrap: break-word;
-      word-break: break-all;
       hyphens: auto;
     }
   }
