@@ -8,7 +8,7 @@ use P4\MasterTheme\MigrationScript;
 /**
  * Migrate Patterns.
  */
-class M073MigrateIssuesPattern extends MigrationScript
+class M075MigrateIssuesPattern extends MigrationScript
 {
     /**
      * Perform the actual migration.
