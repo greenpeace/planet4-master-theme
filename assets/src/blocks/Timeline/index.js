@@ -1,5 +1,6 @@
 import metadata from './block.json';
 import {TimelineEditor} from './edit';
+import {TimelineBlockV1} from './deprecated/TimelineBlockV1';
 import {save} from './save';
 import './style.scss';
 
@@ -13,4 +14,5 @@ registerBlockType(metadata, {
     </div>
   ),
   save,
+  deprecated: [TimelineBlockV1],
 });
