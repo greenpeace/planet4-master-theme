@@ -3,6 +3,7 @@ import mainThemeUrl from '../main-theme-url';
 const {__} = wp.i18n;
 
 const item = ['core/group', {
+  tagName: 'li',
   className: 'pattern-list-item pattern-list-link',
   backgroundColor: 'white',
   style: {
@@ -83,6 +84,7 @@ const template = ({
       },
       ],
       ['core/group', {
+        tagName: 'ul',
         className: 'is-style-space-evenly pattern-list',
         layout: {
           type: 'flex',
