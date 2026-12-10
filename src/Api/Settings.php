@@ -105,7 +105,7 @@ class Settings
         );
 
         // Includes the Google preferred source setting.
-        $result['google_preferred_source'] = planet4_get_option('google_preferred_source') === 'on';
+        $result['google_preferred_source'] = (bool) planet4_get_option('google_preferred_source');
 
         return $result;
     }
