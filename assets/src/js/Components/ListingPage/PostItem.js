@@ -7,12 +7,13 @@ function decodeHtmlEntities(value) {
 /**
  * Renders a single post item within the listing page.
  *
- * @param {Object} props      Component props.
- * @param {Object} props.post WordPress REST API post object, including the `listing_data` field.
+ * @param {Object} props       Component props.
+ * @param {Object} props.post  WordPress REST API post object, including the `listing_data` field.
+ * @param {number} props.index The index of the post in the list.
  *
  * @return {JSX.Element} The rendered post list item.
  */
-function PostItem({post}) {
+function PostItem({post, index}) {
   const {
     image,
     author,
@@ -42,7 +43,7 @@ function PostItem({post}) {
               srcSet={image.srcset || undefined}
               sizes="(max-width: 768px) 100vw, 400px"
               decoding="async"
-              loading="lazy"
+              {...(index === 0 ? {fetchpriority: 'high'} : {loading: 'lazy'})}
             />
           </a>
         </div>
