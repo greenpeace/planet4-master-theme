@@ -34,7 +34,7 @@ export const SidebarSlide = ({
   const onToggleHandler = opened => {
     setIsOpened(opened);
     if (opened) {
-      goToSlideHandler(index);
+      goToSlideHandler({newSlide: index});
     }
   };
 
