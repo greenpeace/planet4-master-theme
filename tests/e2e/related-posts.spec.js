@@ -1,10 +1,9 @@
 import {test, expect} from './tools/lib/test-utils.js';
 import {updatePost} from './tools/lib/post.js';
-import {openMetaBoxesTab, closeMetaBoxesTab} from './tools/lib/editor.js';
 
 test.useAdminLoggedIn();
 
-test('Test Related Posts block', async ({page, requestUtils}) => {
+test('Test Related Posts block', async ({page, requestUtils, editor}) => {
   let postId;
 
   try {
@@ -24,17 +23,13 @@ test('Test Related Posts block', async ({page, requestUtils}) => {
 
     const editUrl = `./wp-admin/post.php?post=${postId}&action=edit`;
     const postUrl = newPost.link;
-    const relatedPostsSelect = page
-      .locator('.edit-post-layout__metaboxes')
-      .getByRole('combobox', {name: 'Include Related Posts'});
-
     await page.goto(editUrl, {waitUntil: 'domcontentloaded'});
 
-    await openMetaBoxesTab({page});
-    await expect(relatedPostsSelect).toBeVisible();
-    await relatedPostsSelect.selectOption('Yes');
-    await expect(relatedPostsSelect).toHaveValue('yes');
-    await closeMetaBoxesTab({page});
+    // Include the Related Posts by checking the sidebar toggle.
+    await editor.openDocumentSettingsSidebar();
+    const relatedPostsToggle = page.getByRole('region', {name: 'Editor settings'})
+      .getByRole('checkbox', {name: 'Include Related Posts'});
+    await relatedPostsToggle.check();
     await updatePost({page});
 
     await page.goto(postUrl, {waitUntil: 'domcontentloaded'});
@@ -44,11 +39,8 @@ test('Test Related Posts block', async ({page, requestUtils}) => {
 
     await page.goto(editUrl, {waitUntil: 'domcontentloaded'});
 
-    await openMetaBoxesTab({page});
-    await expect(relatedPostsSelect).toBeVisible();
-    await relatedPostsSelect.selectOption('No');
-    await expect(relatedPostsSelect).toHaveValue('no');
-    await closeMetaBoxesTab({page});
+    // Remove the Related Posts by unchecking the sidebar toggle.
+    await relatedPostsToggle.uncheck();
     await updatePost({page});
 
     await page.goto(postUrl, {waitUntil: 'domcontentloaded'});
