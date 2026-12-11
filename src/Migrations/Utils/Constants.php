@@ -33,9 +33,11 @@ class Constants
     // P4 Block Templates
     public const BLOCK_TEMPLATE_QUICK_LINKS = self::PREFIX_P4_BLOCK_TEMPLATES . '/quick-links';
     public const BLOCK_TEMPLATE_HIGHLIGHTED_CTA = self::PREFIX_P4_BLOCK_TEMPLATES . '/highlighted-cta';
+    public const BLOCK_TEMPLATE_REALITY_CHECK = self::PREFIX_P4_BLOCK_TEMPLATES . '/reality-check';
 
     // P4 Patterns
     public const BLOCK_PATTERN_HIGHLIGHTED_CTA = self::PREFIX_P4_PATTERNS . '/highlighted-cta';
+    public const BLOCK_PATTERN_REALITY_CHECK = self::PREFIX_P4_PATTERNS . '/reality-check';
 
     // Wordpress core blocks
     public const BLOCK_EMBED = self::PREFIX_CORE_BLOCKS . '/embed';
