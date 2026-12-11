@@ -75,6 +75,7 @@ use P4\MasterTheme\Migrations\M071MigrateAccordionBlock;
 use P4\MasterTheme\Migrations\M072RemoveUnusedMetaFields;
 use P4\MasterTheme\Migrations\M073MigrateHighlightedCtaPattern;
 use P4\MasterTheme\Migrations\M074MigrateRealityCheckPattern;
+use P4\MasterTheme\Migrations\M075MigrateIssuesPattern;
 
 /**
  * Run any new migration scripts and record results in the log.
@@ -167,6 +168,7 @@ class Migrator
             M072RemoveUnusedMetaFields::class,
             M073MigrateHighlightedCtaPattern::class,
             M074MigrateRealityCheckPattern::class,
+            M075MigrateIssuesPattern::class,
         ];
 
         // Loop migrations and run those that haven't run yet.
