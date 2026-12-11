@@ -1,3 +1,5 @@
+import * as focusTrap from 'focus-trap';
+
 /* global dataLayer */
 export const setupCookies = () => {
   window.dataLayer = window.dataLayer || [];
@@ -58,16 +60,19 @@ export const setupCookies = () => {
   const noTrack = readCookie('no_track');
   const cookiesSettings = document.querySelector('.cookies-settings');
   const GP_logo = document.querySelector('.site-logo');
+  const trap = cookiesBox ? focusTrap.createFocusTrap(cookiesBox, {clickOutsideDeactivates: true}) : null;
 
   const showCookiesBox = () => {
     if (cookiesBox) {
       cookiesBox.show();
+      trap.activate();
     }
   };
 
   const hideCookiesBox = () => {
     if (cookiesBox) {
       cookiesBox.close();
+      trap.deactivate();
     }
   };
 
