@@ -350,7 +350,7 @@ class ImageHandler
         while ($processor->next_tag('IMG')) {
             $image_number++;
 
-            // Force asynchronous image decoding.
+            // Force asynchronous image decoding on all images
             $processor->set_attribute('decoding', 'async');
 
             if (1 === $image_number) {
