@@ -4,7 +4,7 @@ const {__} = wp.i18n;
 
 const item = ['core/group', {
   tagName: 'li',
-  className: 'pattern-list-item pattern-list-link',
+  className: 'pattern-list-link group-stretched-link',
   backgroundColor: 'white',
   style: {
     border: {radius: '4px'},

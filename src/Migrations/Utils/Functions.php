@@ -3,6 +3,7 @@
 namespace P4\MasterTheme\Migrations\Utils;
 
 use WP_Block_Parser;
+use WP_HTML_Tag_Processor;
 use P4\MasterTheme\ReportSearch\BlockReportSearch\BlockSearch;
 use P4\MasterTheme\ReportSearch\PatternReportSearch\PatternSearch;
 use P4\MasterTheme\ReportSearch\BlockReportSearch\Query\Parameters as BlockParameters;
@@ -36,7 +37,12 @@ class Functions
 
         $current_post_id = $post->ID; // Store the current post ID
 
+        if($current_post_id !== 1577) {
+            return;
+        }
+
         echo 'Parsing post ', $current_post_id, "\n"; // phpcs:ignore
+
 
         // Parse the blocks from the post content.
         $blocks = $parser->parse($post->post_content);
@@ -1011,5 +1017,105 @@ class Functions
         }
 
         return $block;
+    }
+
+    /**
+     * Add a class to a block, in its attributes and in its saved HTML.
+     *
+     * @param array $block - A block data array.
+     * @param string $classname - The class to add.
+     * @return array - The transformed block.
+     */
+    public static function add_class_to_block(array $block, string $classname): array
+    {
+        $classes = preg_split('/\s+/', trim($block['attrs']['className'] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+
+        if (in_array($classname, $classes, true)) {
+            return $block;
+        }
+
+        $classes[] = $classname;
+        $block['attrs']['className'] = implode(' ', $classes);
+
+        $add_class = function (string $html) use ($classname): string {
+            $processor = new WP_HTML_Tag_Processor($html);
+
+            if (!$processor->next_tag()) {
+                return $html;
+            }
+
+            $processor->add_class($classname);
+
+            return $processor->get_updated_html();
+        };
+
+        $block['innerHTML'] = $add_class($block['innerHTML'] ?? '');
+
+        $first = self::get_first_html_index($block['innerContent'] ?? []);
+        if ($first !== null) {
+            $block['innerContent'][$first] = $add_class($block['innerContent'][$first]);
+        }
+
+        return $block;
+    }
+
+    /**
+     * Change the HTML element of a block that supports the new tagName attribute
+     *
+     * @param array $block - A block data array.
+     * @param string $tag_name - The new HTML element we are replacing (li or ul).
+     * @return array - The transformed block.
+     */
+    public static function change_block_tag_name(array $block, string $tag_name): array
+    {
+        $current = $block['attrs']['tagName'] ?? 'div';
+
+        if ($current === $tag_name) {
+            return $block;
+        }
+
+        $block['attrs']['tagName'] = $tag_name;
+
+        $open_tag = ['/^(\s*)<' . $current . '\b/i', '$1<' . $tag_name];
+        $close_tag = ['/<\/' . $current . '>(\s*)$/i', '</' . $tag_name . '>$1'];
+
+        $block['innerHTML'] = preg_replace(
+            [$open_tag[0], $close_tag[0]],
+            [$open_tag[1], $close_tag[1]],
+            $block['innerHTML'] ?? ''
+        ) ?? $block['innerHTML'];
+
+        // The opening tag is in the first HTML part and then the closing tag in the last one.
+        $inner_content = $block['innerContent'] ?? [];
+        $first = self::get_first_html_index($inner_content);
+        $last = self::get_first_html_index(array_reverse($inner_content, true));
+
+        if ($first !== null) {
+            $inner_content[$first] = preg_replace($open_tag[0], $open_tag[1], $inner_content[$first], 1);
+        }
+        if ($last !== null) {
+            $inner_content[$last] = preg_replace($close_tag[0], $close_tag[1], $inner_content[$last], 1);
+        }
+
+        $block['innerContent'] = $inner_content;
+
+        return $block;
+    }
+
+    /**
+     * Get the index of the first HTML part of a block innerContent.
+     *
+     * @param array $inner_content - The block innerContent.
+     * @return int|null - The index, null if there is no HTML.
+     */
+    private static function get_first_html_index(array $inner_content): ?int
+    {
+        foreach ($inner_content as $index => $content) {
+            if (is_string($content) && trim($content) !== '') {
+                return $index;
+            }
+        }
+
+        return null;
     }
 }
