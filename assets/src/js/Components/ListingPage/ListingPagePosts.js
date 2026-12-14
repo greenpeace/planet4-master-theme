@@ -333,7 +333,7 @@ const ListingPagePosts = ({filtersContainer, layoutToggleContainer}) => {
         </p>
       ) : (
         <div className={`wp-block-query is-layout-flow wp-block-query-is-layout-flow wp-block-query--${layout}`}>
-          <ul className="wp-block-post-template">
+          <ul className="wp-block-post-template" ref={postsRef}>
             {isLoadingPosts ? <PostsPlaceholder items={PER_PAGE} /> : posts.map(post => (
               <PostItem key={post.id} post={post} />
             ))}
