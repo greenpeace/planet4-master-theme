@@ -39,10 +39,13 @@ class MetaboxRegister
 
         $p4_post->add_field(
             [
-                'name' => __('Author Override', 'planet4-master-theme-backend'),
-                'desc' => __('Enter author name if you want to override the author', 'planet4-master-theme-backend'),
-                'id' => 'p4_author_override',
-                'type' => 'text_medium',
+                'name' => __('Include Related Posts', 'planet4-master-theme-backend'),
+                'id' => 'include_articles',
+                'type' => 'select',
+                'options' => [
+                    'yes' => 'Yes',
+                    'no' => 'No',
+                ],
             ]
         );
     }

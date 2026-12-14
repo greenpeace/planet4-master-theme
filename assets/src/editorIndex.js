@@ -12,6 +12,7 @@ import {addBlockFilters} from './block-editor/BlockFilters';
 import {replaceTaxonomyTermSelectors} from './block-editor/replaceTaxonomyTermSelectors';
 import {setupImageBlockExtension} from './block-editor/setupImageBlockExtension';
 import {setupTaxonomyBreadcrumbBlock} from './block-editor/setupTaxonomyBreadcrumbBlock';
+import {setupAuthorOverride} from './block-editor/setupAuthorOverride';
 
 wp.domReady(() => {
   // Blocks
@@ -38,3 +39,4 @@ replaceTaxonomyTermSelectors();
 setupImageBlockExtension();
 setupBlockEditorValidations();
 setupTaxonomyBreadcrumbBlock();
+setupAuthorOverride();
