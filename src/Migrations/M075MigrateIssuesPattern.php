@@ -99,9 +99,11 @@ class M075MigrateIssuesPattern extends MigrationScript
                         continue;
                     }
 
-                    if ((int) ($inner_block['attrs']['level'] ?? 2) === 5) {
-                        Utils\Functions::replace_heading_level($inner_block, 5, 3);
+                    if (!((int) ($inner_block['attrs']['level'] ?? 2) === 5)) {
+                        continue;
                     }
+
+                    Utils\Functions::replace_heading_level($inner_block, 5, 3);
                 }
                 unset($inner_block);
             }

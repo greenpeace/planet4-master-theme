@@ -37,12 +37,7 @@ class Functions
 
         $current_post_id = $post->ID; // Store the current post ID
 
-        if($current_post_id !== 1577) {
-            return;
-        }
-
         echo 'Parsing post ', $current_post_id, "\n"; // phpcs:ignore
-
 
         // Parse the blocks from the post content.
         $blocks = $parser->parse($post->post_content);
