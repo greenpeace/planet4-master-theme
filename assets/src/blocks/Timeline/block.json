@@ -22,6 +22,10 @@
     "timeline_id": {
       "type": "string",
       "default": ""
+    },
+    "sort_order": {
+      "type": "string",
+      "default": "asc"
     }
   },
   "supports": {

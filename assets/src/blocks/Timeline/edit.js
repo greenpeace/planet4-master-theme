@@ -5,10 +5,10 @@ import {getUniqueId} from '../../functions/getUniqueId';
 import {getAllBlocks} from '../../functions/getAllBlocks';
 
 const {InspectorControls, RichText} = wp.blockEditor;
-const {PanelBody, Tooltip} = wp.components;
+const {PanelBody, Tooltip, SelectControl} = wp.components;
 import {select} from '@wordpress/data';
 const {debounce} = wp.compose;
-const {useCallback, useState, useEffect} = wp.element;
+const {useState, useEffect, useMemo} = wp.element;
 const {__} = wp.i18n;
 
 /**
@@ -26,36 +26,60 @@ const isTimelineIdReserved = timelineId => {
   );
 };
 
-const renderEdit = (
-  sheetURL,
-  setSheetURL,
-  debounceSheetURLUpdate
-) => (
-  <InspectorControls>
-    <PanelBody title={__('Settings', 'planet4-master-theme-backend')}>
-      <URLInput
-        label={__('Google Sheets URL', 'planet4-master-theme-backend')}
-        placeholder={__('Enter URL', 'planet4-master-theme-backend')}
-        value={sheetURL}
-        onChange={value => {
-          setSheetURL(value);
-          debounceSheetURLUpdate(value);
-        }}
-      />
+const SORT_OPTIONS = [
+  {label: __('Ascending', 'planet4-master-theme-backend'), value: 'asc'},
+  {label: __('Descending', 'planet4-master-theme-backend'), value: 'desc'},
+];
 
-      <URLDescriptionHelp />
+/**
+ * Sidebar settings of the Timeline block. It is only mounted while the block is selected.
+ *
+ * @param {Object}   props               - The component props.
+ * @param {Object}   props.attributes    - The block attributes.
+ * @param {Function} props.setAttributes - Updates the block attributes.
+ */
+const TimelineSettings = ({attributes, setAttributes}) => {
+  // Using a state to prevent the input losing the cursor position, a React issue reported multiple times
+  const [sheetURL, setSheetURL] = useState(attributes.google_sheets_url);
 
-    </PanelBody>
-    <PanelBody title={__('Learn more about this block', 'planet4-master-theme-backend')} initialOpen={false}>
-      <p className="components-base-control__help">
-        <a target="_blank" href="https://planet4.greenpeace.org/content/blocks/timeline/" rel="noreferrer">
-          P4 Handbook Timeline
-        </a>
-        {' '} &#8987;
-      </p>
-    </PanelBody>
-  </InspectorControls>
-);
+  const debounceSheetURLUpdate = useMemo(
+    () => debounce(value => setAttributes({google_sheets_url: value}), 300),
+    [setAttributes]
+  );
+
+  return (
+    <InspectorControls>
+      <PanelBody title={__('Settings', 'planet4-master-theme-backend')}>
+        <URLInput
+          label={__('Google Sheets URL', 'planet4-master-theme-backend')}
+          placeholder={__('Enter URL', 'planet4-master-theme-backend')}
+          value={sheetURL}
+          onChange={value => {
+            setSheetURL(value);
+            debounceSheetURLUpdate(value);
+          }}
+        />
+
+        <URLDescriptionHelp />
+
+        <SelectControl
+          label={__('Sort order', 'planet4-master-theme-backend')}
+          value={attributes.sort_order}
+          options={SORT_OPTIONS}
+          onChange={value => setAttributes({sort_order: value})}
+        />
+      </PanelBody>
+      <PanelBody title={__('Learn more about this block', 'planet4-master-theme-backend')} initialOpen={false}>
+        <p className="components-base-control__help">
+          <a target="_blank" href="https://planet4.greenpeace.org/content/blocks/timeline/" rel="noreferrer">
+            P4 Handbook Timeline
+          </a>
+          {' '} &#8987;
+        </p>
+      </PanelBody>
+    </InspectorControls>
+  );
+};
 
 const renderView = (attributes, toAttribute) => (
   <section className={`block timeline-block ${attributes.className ?? ''}`}>
@@ -94,9 +118,6 @@ const renderView = (attributes, toAttribute) => (
 
 export const TimelineEditor = ({isSelected, attributes, setAttributes}) => {
   const toAttribute = attributeName => value => setAttributes({[attributeName]: value});
-  // Using a state to prevent the input losing the cursor position, a React issue reported multiple times
-  const [sheetURL, setSheetURL] = useState(attributes.google_sheets_url);
-  const debounceSheetURLUpdate = useCallback(debounce(toAttribute('google_sheets_url'), 300), []);
 
   // Set a timeline id in the attributes, if it doesn't exist yet.
   useEffect(() => {
@@ -109,7 +130,7 @@ export const TimelineEditor = ({isSelected, attributes, setAttributes}) => {
     <>
       {renderView(attributes, toAttribute)}
       {isSelected &&
-        renderEdit(sheetURL, setSheetURL, debounceSheetURLUpdate)
+        <TimelineSettings attributes={attributes} setAttributes={setAttributes} />
       }
     </>
   );

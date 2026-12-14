@@ -2,7 +2,7 @@ import {YearsNavigation} from './YearsNavigation';
 import {TimelineEvent} from './TimelineEvent';
 import {logDataInSentry} from '../../functions/logDataInSentry';
 
-const {useState, useEffect} = wp.element;
+const {useState, useEffect, useMemo} = wp.element;
 const {__, sprintf} = wp.i18n;
 
 /**
@@ -113,6 +113,45 @@ const fetchSheetData = async sheetID => {
   return transformSheetData(parseGvizResponse(text));
 };
 
+const toNumber = value => Number(value) || 0;
+
+/**
+ * Returns a copy of the rows sorted chronologically (year, month, day).
+ * Array.sort is stable, so rows with the same date keep their sheet order.
+ *
+ * @param {Array}  rows  - The sheet rows.
+ * @param {string} order - Either 'asc' or 'desc'.
+ */
+const sortEvents = (rows, order) => {
+  const direction = order === 'desc' ? -1 : 1;
+  return [...rows].sort((a, b) => direction * (
+    (toNumber(a.year) - toNumber(b.year)) ||
+    (toNumber(a.month) - toNumber(b.month)) ||
+    (toNumber(a.day) - toNumber(b.day))
+  ));
+};
+
+/**
+ * Groups already-sorted events by year
+ *
+ * @param {Array} events - The sorted events.
+ */
+const groupByYear = events => {
+  const groups = new Map();
+
+  events.forEach(item => {
+    const year = String(item.year);
+    const list = groups.get(year) ?? [];
+    list.push(item);
+    groups.set(year, list);
+  });
+
+  return [...groups].map(([year, list]) => {
+    const displayDate = list.find(item => item.anchor_label?.trim())?.anchor_label?.trim();
+    return {year, displayColumn: displayDate || year, list};
+  });
+};
+
 export const TimelineFrontend = ({attributes}) => {
   const {
     timeline_title,
@@ -121,10 +160,10 @@ export const TimelineFrontend = ({attributes}) => {
     google_sheets_url,
     isEditing,
     timeline_id,
+    sort_order = 'asc',
   } = attributes;
   const [loading, setLoading] = useState(false);
   const [sheetData, setSheetData] = useState(null);
-  const [processedSheetData, setProcessedSheetData] = useState(null);
 
   useEffect(() => {
     const loadSheet = async () => {
@@ -150,33 +189,10 @@ export const TimelineFrontend = ({attributes}) => {
     void loadSheet();
   }, [google_sheets_url]);
 
-  // Format sheetData for frontend rendering
-  useEffect(() => {
-    if (!sheetData) {return;}
-
-    const grouped = sheetData.reduce((acc, item) => {
-      const year = item.year;
-
-      if (!acc[year]) {
-        acc[year] = [];
-      }
-
-      acc[year].push(item);
-      return acc;
-    }, {});
-
-    const result = Object.entries(grouped).map(([year, list]) => {
-      const displayDate = list.find(item => item.anchor_label?.trim())?.anchor_label?.trim();
-
-      return {
-        year,
-        displayColumn: displayDate || year,
-        list,
-      };
-    });
-
-    setProcessedSheetData(result);
-  }, [sheetData]);
+  const processedSheetData = useMemo(
+    () => (sheetData ? groupByYear(sortEvents(sheetData, sort_order)) : null),
+    [sheetData, sort_order]
+  );
 
   let total = 0;
   let firstDate = '';
@@ -186,9 +202,10 @@ export const TimelineFrontend = ({attributes}) => {
     const allEvents = processedSheetData.flatMap(y => y.list);
     total = allEvents.length;
 
-    if (allEvents.length > 0) {
-      const first = allEvents[0];
-      const last = allEvents[allEvents.length - 1];
+    if (total > 0) {
+      const chronological = sort_order === 'desc' ? [...allEvents].reverse() : allEvents;
+      const first = chronological[0];
+      const last = chronological[total - 1];
 
       firstDate = `${getMonthName(first.month)} ${first.year}`;
       lastDate = `${getMonthName(last.month)} ${last.year}`;
