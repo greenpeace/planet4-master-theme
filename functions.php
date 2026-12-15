@@ -414,3 +414,8 @@ add_filter(
     2
 );
 // phpcs:enable SlevomatCodingStandard.Functions.UnusedParameter, Generic.Files.LineLength.MaxExceeded
+
+//TODO: Added for testing purpose.
+add_filter( 'wp_omit_loading_attr_threshold', function () {
+    return 1;
+} );
