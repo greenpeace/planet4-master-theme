@@ -266,6 +266,17 @@ const ListingPagePosts = ({filtersContainer, layoutToggleContainer}) => {
   }, [filters, page]);
 
   /**
+   * Scroll all the way up to the page separator.
+   *
+   * @param {Object} newPage The new page.
+   */
+  const handlePageChange = newPage => {
+    setPage(newPage);
+    const separatorEl = document.querySelector('#listing-page-separator');
+    separatorEl?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+
+  /**
    * Reset to page 1 whenever filters change.
    *
    * @param {Object} newFilters The new filters.
@@ -328,7 +339,7 @@ const ListingPagePosts = ({filtersContainer, layoutToggleContainer}) => {
         </div>
       )}
 
-      <Paginator currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+      <Paginator currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
     </>
   );
 };
