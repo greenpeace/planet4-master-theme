@@ -92,3 +92,8 @@
     margin-left: 115px;
   }
 }
+
+// Move buttons from the “Duplicate Post” plugin to the bottom of the sidebar.
+.components-panel__row:has(a[href*="duplicate"]) {
+  order: 2;
+}

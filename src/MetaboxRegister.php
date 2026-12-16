@@ -45,17 +45,5 @@ class MetaboxRegister
                 'type' => 'text_medium',
             ]
         );
-
-        $p4_post->add_field(
-            [
-                'name' => __('Include Related Posts', 'planet4-master-theme-backend'),
-                'id' => 'include_articles',
-                'type' => 'select',
-                'options' => [
-                    'yes' => 'Yes',
-                    'no' => 'No',
-                ],
-            ]
-        );
     }
 }

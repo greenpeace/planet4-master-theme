@@ -4,6 +4,7 @@ import {ActionSidebar} from './Sidebar/ActionSidebar';
 import {CampaignSidebar} from './Sidebar/CampaignSidebar';
 import {SearchEngineOptimizationsSidebar} from './Sidebar/SearchEngineOptimizationsSidebar';
 import {AnalyticsTrackingSidebar} from './Sidebar/AnalyticsTrackingSidebar';
+import {RelatedPostsSidebar} from './Sidebar/RelatedPostsSidebar';
 
 const {registerPlugin} = wp.plugins;
 
@@ -33,6 +34,7 @@ const sidebarsForPostType = postType => {
     ];
   case 'post':
     return [
+      RelatedPostsSidebar,
       OpenGraphSidebar,
       SearchEngineOptimizationsSidebar,
       AnalyticsTrackingSidebar,
@@ -49,6 +51,7 @@ export const setupCustomSidebar = () => {
   document.addEventListener('DOMContentLoaded', () => {
     wp.data.subscribe(() => {
       const newPostType = wp.data.select('core/editor').getCurrentPostType();
+
       if (newPostType === currentPostType) {
         return;
       }
