@@ -53,6 +53,7 @@ class ImageHandler
         add_filter('wp_image_editors', [$this, 'force_image_compression']);
         add_filter('wp_handle_upload_prefilter', [$this, 'image_type_validation']);
         add_filter('jpeg_quality', fn () => 60);
+        add_filter('render_block', [$this, 'update_image_loading_attributes'], 10, 2);
     }
 
     /**
@@ -322,5 +323,47 @@ class ImageHandler
         }
 
         return $content;
+    }
+
+    /**
+     * Update loading attributes for images in core Image blocks.
+     *
+     * @param string $block_content The HTML content of the block.
+     * @param array  $block         The block data.
+     *
+     * @return string The updated HTML content.
+     */
+    public function update_image_loading_attributes(string $block_content, array $block): string
+    {
+        if ('core/image' !== ( $block['blockName'] ?? '' )) {
+            return $block_content;
+        }
+
+        if (! class_exists('WP_HTML_Tag_Processor')) {
+            return $block_content;
+        }
+
+        static $image_number = 0;
+
+        $processor = new WP_HTML_Tag_Processor($block_content);
+
+        while ($processor->next_tag('IMG')) {
+            $image_number++;
+
+            // Force asynchronous image decoding.
+            $processor->set_attribute('decoding', 'async');
+
+            if (1 === $image_number) {
+                // First image: no lazy-loading, high fetch priority
+                $processor->remove_attribute('loading');
+                $processor->set_attribute('fetchpriority', 'high');
+            } else {
+                // Remaining images: lazy-load, no fetch priority
+                $processor->set_attribute('loading', 'lazy');
+                $processor->remove_attribute('fetchpriority');
+            }
+        }
+
+        return $processor->get_updated_html();
     }
 }
