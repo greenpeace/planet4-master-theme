@@ -90,6 +90,16 @@
     }
   }
 
+  figcaption {
+    font-family: var(--font-family-tertiary);
+    color: var(--grey-600);
+
+    @include small-and-less {
+      font-size: var(--font-size-xs--font-family-tertiary);
+      line-height: var(--line-height-s--font-family-tertiary);
+    }
+  }
+
   img {
     height: auto;
   }
