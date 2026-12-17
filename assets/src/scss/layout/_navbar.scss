@@ -121,13 +121,8 @@
     align-items: center;
     flex-grow: 1;
 
-    & > li:not(:last-child) {
-      margin-inline-start: $sp-2;
-      margin-inline-end: $sp-2;
-
-      @include xx-large-and-up {
-        margin-inline-end: $sp-3;
-      }
+    & > li {
+      padding: 0 $sp-2;
     }
   }
 
