@@ -3,7 +3,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Project-Id-Version: Greenpeace Planet 4 Master Theme\n"
 "POT-Creation-Date: 2018-12-13 11:03+0000\n"
-"PO-Revision-Date: 2026-02-26 13:39+0000\n"
+"PO-Revision-Date: 2026-12-17 15:19+0000\n"
 "Last-Translator: Rickson Figueira\n"
 "Language-Team: Portuguese (Brazil)\n"
 "MIME-Version: 1.0\n"
@@ -19,7 +19,7 @@ msgstr ""
 "_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "Language: pt_BR\n"
 "Report-Msgid-Bugs-To: \n"
-"X-Loco-Version: 2.6.11; wp-6.5.5\n"
+"X-Loco-Version: 2.8.11; wp-7.1.5; php-8.3.37\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
@@ -55,10 +55,9 @@ msgid "About Greenpeace"
 msgstr "Sobre nós"
 
 #: templates/blocks/author_profile.twig:14
-#, fuzzy
 #| msgid "about the author"
 msgid "About the author"
-msgstr "sobre o(a) autor(a)"
+msgstr "Escrito por:"
 
 #: templates/cookies.twig:26
 msgid "Accept all cookies"
