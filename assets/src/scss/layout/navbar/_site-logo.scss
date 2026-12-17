@@ -24,6 +24,11 @@
 
   @include large-and-up {
     line-height: var(--navbar-menu-height--large);
+    margin-inline-end: $sp-2;
+  }
+
+  @include x-large-and-up {
+    margin-inline-end: $sp-3;
   }
 
   .navigation-bar_min & {
