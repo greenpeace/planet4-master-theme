@@ -169,7 +169,7 @@ export const setupAccessibleNavMenu = () => {
      * Adds event listeners to focus the logo when the menu is opened.
      */
     const focusLogoOnMenuOpen = () => {
-      const hamburgerBtn = document.querySelector('.nav-menu-toggle');
+      const hamburgerBtn = document.querySelector(NAV_MENU_TOGGLE_CLASS);
       const logo = mobileNav.querySelector(SITE_LOGO_CLASS);
 
       if (!hamburgerBtn || !logo) {
