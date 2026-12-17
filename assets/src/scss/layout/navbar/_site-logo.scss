@@ -1,6 +1,6 @@
 .site-logo {
   line-height: var(--navbar-menu-height--small);
-  margin-inline-start: $sp-2;
+  margin-inline-start: 0;
 
   img {
     width: clamp(80px, 100cqw, 160px);
@@ -19,12 +19,12 @@
     flex: 1 1 auto;
     container-type: inline-size;
     margin-inline-end: $sp-1;
-    margin-inline-start: 0;
   }
 
   @include large-and-up {
     line-height: var(--navbar-menu-height--large);
     margin-inline-end: $sp-2;
+    margin-inline-start: $sp-2;
   }
 
   @include x-large-and-up {
