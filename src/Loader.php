@@ -116,11 +116,6 @@ final class Loader
                 $this->default_services[] = $setting_class;
             }
 
-            // Load P4 Metaboxes only when adding/editing a new Page/Post/Campaign.
-            if ('post-new.php' === $pagenow || 'post.php' === $pagenow) {
-                $this->default_services[] = MetaboxRegister::class;
-            }
-
             // Load `Campaigns` class only when adding/editing a new tag.
             if ('edit-tags.php' === $pagenow || 'term.php' === $pagenow) {
                 $this->default_services[] = Campaigns::class;
@@ -141,10 +136,6 @@ final class Loader
         // Run Activator after theme switched to planet4-master-theme or a planet4 child theme.
         if (get_option('theme_switched')) {
             $this->default_services[] = Activator::class;
-        }
-
-        if (wp_is_json_request()) {
-            $this->default_services[] = MetaboxRegister::class;
         }
 
         $services = array_merge($services, $this->default_services);

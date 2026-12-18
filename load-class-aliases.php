@@ -19,7 +19,6 @@ class_alias(\P4\MasterTheme\CustomTaxonomy::class, 'P4_Custom_Taxonomy');
 class_alias(\P4\MasterTheme\DevReport::class, 'P4_Dev_Report');
 class_alias(\P4\MasterTheme\Images\ImageCompression::class, 'P4_Image_Compression');
 class_alias(\P4\MasterTheme\Loader::class, 'P4_Loader');
-class_alias(\P4\MasterTheme\MetaboxRegister::class, 'P4_Metabox_Register');
 class_alias(\P4\MasterTheme\Post::class, 'P4_Post');
 class_alias(\P4\MasterTheme\CustomPostType\PostArchive::class, 'P4_Post_Archive');
 class_alias(\P4\MasterTheme\CustomPostType\PostCampaign::class, 'P4_Post_Campaign');
