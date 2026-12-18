@@ -4,7 +4,7 @@ const {__} = wp.i18n;
 
 const item = ['core/group', {
   tagName: 'li',
-  className: 'pattern-list-link group-stretched-link',
+  className: 'group-stretched-link',
   backgroundColor: 'white',
   style: {
     border: {radius: '4px'},
@@ -85,7 +85,7 @@ const template = ({
       ],
       ['core/group', {
         tagName: 'ul',
-        className: 'is-style-space-evenly pattern-list',
+        className: 'is-style-space-evenly',
         layout: {
           type: 'flex',
           allowOrientation: false,

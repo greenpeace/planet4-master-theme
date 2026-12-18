@@ -981,7 +981,8 @@ class Functions
     }
 
     /**
-     * Replace the level of heading and update inner content and HTML
+     * Replace the level of heading and update inner content and HTML.
+     *
      * @param array $block - A block data array.
      * @param int $from_heading_level - The level to replace.
      * @param int $to_heading_level - The new level.
@@ -1015,43 +1016,30 @@ class Functions
     }
 
     /**
-     * Add a class to a block, in its attributes and in its saved HTML.
+     * Check whether any heading in a list of blocks contains a link.
      *
-     * @param array $block - A block data array.
-     * @param string $classname - The class to add.
-     * @return array - The transformed block.
+     * @param array $blocks - A list of block data arrays.
      */
-    public static function add_class_to_block(array $block, string $classname): array
+    public static function has_heading_link(array $blocks): bool
     {
-        $classes = preg_split('/\s+/', trim($block['attrs']['className'] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+        foreach ($blocks as $block) {
+            if (($block['blockName'] ?? null) === Constants::BLOCK_HEADING) {
+                $processor = new WP_HTML_Tag_Processor($block['innerHTML'] ?? '');
 
-        if (in_array($classname, $classes, true)) {
-            return $block;
-        }
-
-        $classes[] = $classname;
-        $block['attrs']['className'] = implode(' ', $classes);
-
-        $add_class = function (string $html) use ($classname): string {
-            $processor = new WP_HTML_Tag_Processor($html);
-
-            if (!$processor->next_tag()) {
-                return $html;
+                while ($processor->next_tag('a')) {
+                    $href = $processor->get_attribute('href');
+                    if (is_string($href) && trim($href) !== '') {
+                        return true;
+                    }
+                }
             }
 
-            $processor->add_class($classname);
-
-            return $processor->get_updated_html();
-        };
-
-        $block['innerHTML'] = $add_class($block['innerHTML'] ?? '');
-
-        $first = self::get_first_html_index($block['innerContent'] ?? []);
-        if ($first !== null) {
-            $block['innerContent'][$first] = $add_class($block['innerContent'][$first]);
+            if (!empty($block['innerBlocks']) && self::has_heading_link($block['innerBlocks'])) {
+                return true;
+            }
         }
 
-        return $block;
+        return false;
     }
 
     /**
@@ -1112,5 +1100,143 @@ class Functions
         }
 
         return null;
+    }
+
+     /**
+     * Render an specific class to a block.
+     * Used in patterns when requires an specific classname.
+     *
+     * @param array $block - A block data array.
+     * @param string $classname - The class to add.
+     * @return array - The transformed block.
+     */
+    public static function add_class_to_block(array $block, string $classname): array
+    {
+        $classes = preg_split('/\s+/', trim($block['attrs']['className'] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+
+        if (in_array($classname, $classes, true)) {
+            return $block;
+        }
+
+        $classes[] = $classname;
+        $block['attrs']['className'] = implode(' ', $classes);
+
+        $add_class = function (string $html) use ($classname): string {
+            $processor = new WP_HTML_Tag_Processor($html);
+
+            if (!$processor->next_tag()) {
+                return $html;
+            }
+
+            $processor->add_class($classname);
+
+            return $processor->get_updated_html();
+        };
+
+        $block['innerHTML'] = $add_class($block['innerHTML'] ?? '');
+
+        $first = self::get_first_html_index($block['innerContent'] ?? []);
+        if ($first !== null) {
+            $block['innerContent'][$first] = $add_class($block['innerContent'][$first]);
+        }
+
+        return $block;
+    }
+
+    /**
+     * Remove an specific class from a block.
+     * Used in patterns when requires an specific classname.
+     *
+     * @param array $block - A block data array.
+     * @param string $classname - The class to remove.
+     * @return array - The transformed block.
+     */
+    public static function remove_class_from_block(array $block, string $classname): array
+    {
+        $classes = preg_split('/\s+/', trim($block['attrs']['className'] ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+        $classes = array_values(array_filter($classes, fn ($c) => $c !== $classname));
+
+        if (empty($classes)) {
+            unset($block['attrs']['className']);
+        } else {
+            $block['attrs']['className'] = implode(' ', $classes);
+        }
+
+        $remove_class = function (string $html) use ($classname): string {
+            $processor = new WP_HTML_Tag_Processor($html);
+
+            if (!$processor->next_tag()) {
+                return $html;
+            }
+
+            $processor->remove_class($classname);
+
+            return $processor->get_updated_html();
+        };
+
+        $block['innerHTML'] = $remove_class($block['innerHTML'] ?? '');
+
+        $first = self::get_first_html_index($block['innerContent'] ?? []);
+        if ($first !== null) {
+            $block['innerContent'][$first] = $remove_class($block['innerContent'][$first]);
+        }
+
+        return $block;
+    }
+
+    /**
+     * Render the items container as <ul> and each item as <li>.
+     *
+     * @param array $blocks - A list of block data arrays.
+     * @return array - The transformed blocks.
+     */
+    public static function transform_list(array $blocks): array
+    {
+        $stretched_link_class = 'group-stretched-link';
+
+        foreach ($blocks as &$block) {
+            $are_items_in_container = ($block['blockName'] ?? null) === Constants::BLOCK_GROUP &&
+                str_contains($block['attrs']['className'] ?? '', 'is-style-space-evenly');
+
+            if (!self::are_items_in_container($block)) {
+                if (!empty($block['innerBlocks'])) {
+                    $block['innerBlocks'] = self::transform_list($block['innerBlocks']);
+                }
+                continue;
+            }
+
+            $block = self::change_block_tag_name($block, 'ul');
+
+            foreach ($block['innerBlocks'] as &$item) {
+                if (($item['blockName'] ?? null) !== Constants::BLOCK_GROUP) {
+                    continue;
+                }
+
+                $item = self::change_block_tag_name($item, 'li');
+
+                // Keep the stretched class only if the heading has a link
+                $item = self::has_heading_link($item['innerBlocks'] ?? [])
+                    ? self::add_class_to_block($item, $stretched_link_class)
+                    : self::remove_class_from_block($item, $stretched_link_class);
+
+                // Item titles from level 5 to 3, it is the same as the current pattern template.
+                foreach ($item['innerBlocks'] as &$inner_block) {
+                    if (($inner_block['blockName'] ?? null) !== Constants::BLOCK_HEADING) {
+                        continue;
+                    }
+
+                    if (!((int) ($inner_block['attrs']['level'] ?? 2) === 5)) {
+                        continue;
+                    }
+
+                    self::replace_heading_level($inner_block, 5, 3);
+                }
+                unset($inner_block);
+            }
+            unset($item);
+        }
+        unset($block);
+
+        return $blocks;
     }
 }
