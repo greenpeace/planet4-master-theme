@@ -29,6 +29,7 @@
 
   @include x-large-and-up {
     margin-inline-end: $sp-3;
+    margin-inline-start: $sp-3;
   }
 
   .navigation-bar_min & {
