@@ -118,17 +118,11 @@
   & > ul {
     padding-inline-end: $sp-2;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
     flex-grow: 1;
 
-    & > li:not(:last-child) {
-      margin-inline-start: $sp-2;
-      margin-inline-end: $sp-2;
-
-      @include xx-large-and-up {
-        margin-inline-end: $sp-3;
-      }
+    & > li {
+      padding: 0 $sp-2;
     }
   }
 
@@ -293,6 +287,7 @@ a.nav-link:hover:before,
 .nav-donate {
   padding: $sp-2 0;
   position: relative;
+  margin-inline-end: $sp-2;
 
   @include large-and-up {
     padding: 0;

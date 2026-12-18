@@ -1,5 +1,6 @@
 .site-logo {
   line-height: var(--navbar-menu-height--small);
+  margin-inline-start: 0;
 
   img {
     width: clamp(80px, 100cqw, 160px);
@@ -21,17 +22,14 @@
   }
 
   @include large-and-up {
-    margin-inline-start: calc((100vw - 960px) / 2);
     line-height: var(--navbar-menu-height--large);
-    padding-inline-start: $sp-1x;
+    margin-inline-end: $sp-2;
+    margin-inline-start: $sp-2;
   }
 
   @include x-large-and-up {
-    margin-inline-start: calc((100vw - 1140px) / 2);
-  }
-
-  @include xx-large-and-up {
-    margin-inline-start: calc((100vw - 1320px) / 2);
+    margin-inline-end: $sp-3;
+    margin-inline-start: $sp-3;
   }
 
   .navigation-bar_min & {
@@ -39,10 +37,6 @@
 
     img {
       height: 18px;
-    }
-
-    @include large-and-up {
-      margin-inline-start: 36px;
     }
   }
 }

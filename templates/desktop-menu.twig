@@ -1,5 +1,5 @@
 <div id="nav-main-desktop" class="d-none d-lg-flex">
-    <nav id="nav-menu" class="nav-menu" aria-label="{{ __( 'Primary', 'planet4-master-theme' ) }}">
+    <nav class="nav-menu" aria-label="{{ __( 'Primary', 'planet4-master-theme' ) }}">
         <ul>
             {% for key,item in navbar_menu_items %}
                 <li class="nav-item {{ item.class }} {{ item == item.current ? 'active' : '' }}">
@@ -32,33 +32,33 @@
                     {% endif %}
                 </li>
             {% endfor %}
-
-            {% if donate_menu_items is not empty %}
-                {% set donate_menu = donate_menu_items|first %}
-                <li class="nav-donate {{ donate_menu.children is not empty ? 'has-children' : '' }}">
-                    <button
-                        class="btn btn-donate"
-                        onclick="window.location='{{ donate_menu_items[0].link }}';"
-                        role="link"
-                        data-ga-category="Menu Navigation"
-                        data-ga-action="Donate"
-                        data-ga-label="{{ page_category }}">
-                        {{ donate_menu.title }}
-                    </button>
-                    {% if donate_menu.children is not empty %}
-                        <button
-                            class="accessible-nav-link"
-                            tabindex="0"
-                            aria-label="{{ __( 'Open donate button dropdown menu', 'planet4-master-theme' ) }}"
-                            aria-expanded="false"
-                            aria-controls="submenu-{{ donate_menu.ID }}"
-                        >
-                        </button>
-                        {% include 'navigation-submenu.twig' with { menu: donate_menu } %}
-                    {% endif %}
-                </li>
-            {% endif %}
         </ul>
+
+        {% if donate_menu_items is not empty %}
+            {% set donate_menu = donate_menu_items|first %}
+            <div class="nav-donate {{ donate_menu.children is not empty ? 'has-children' : '' }}">
+                <button
+                    class="btn btn-donate"
+                    onclick="window.location='{{ donate_menu_items[0].link }}';"
+                    role="link"
+                    data-ga-category="Menu Navigation"
+                    data-ga-action="Donate"
+                    data-ga-label="{{ page_category }}">
+                    {{ donate_menu.title }}
+                </button>
+                {% if donate_menu.children is not empty %}
+                    <button
+                        class="accessible-nav-link"
+                        tabindex="0"
+                        aria-label="{{ __( 'Open donate button dropdown menu', 'planet4-master-theme' ) }}"
+                        aria-expanded="false"
+                        aria-controls="submenu-{{ donate_menu.ID }}"
+                    >
+                    </button>
+                    {% include 'navigation-submenu.twig' with { menu: donate_menu } %}
+                {% endif %}
+            </div>
+        {% endif %}
     </nav>
     {% include 'navigation-search-btn.twig' %}
 </div>

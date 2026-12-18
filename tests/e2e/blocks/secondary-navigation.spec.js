@@ -24,7 +24,7 @@ const content = [
 ];
 
 const SECONDARY_NAV = 'div[data-render="planet4-blocks/secondary-navigation"]';
-const MAIN_NAV_ITEM_WITH_SUBMENU = '#nav-menu > ul > li.menu-item-has-children';
+const MAIN_NAV_ITEM_WITH_SUBMENU = '.nav-menu > ul > li.menu-item-has-children';
 
 const filler = Array.from({length: 40}, (_, i) =>
   `<!-- wp:paragraph --><p>Paragraph ${i}. Lorem ipsum dolor sit amet.</p><!-- /wp:paragraph -->`
