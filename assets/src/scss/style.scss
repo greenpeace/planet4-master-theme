@@ -169,3 +169,13 @@ body.transparent-nav {
     @include focus-styles();
   }
 }
+
+// Only used on pattern lists where the li works as a link, so items without a link are excluded.
+.wp-block-group li.group-stretched-link:has(a[href]) {
+  box-shadow: 0 2px 6px 0 rgba(0,0,0,.1);
+  transition: box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: 0 6px 14px 0 rgba(0,0,0,.18);
+    }
+}

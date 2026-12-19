@@ -3,6 +3,8 @@ import mainThemeUrl from '../main-theme-url';
 const {__} = wp.i18n;
 
 const item = ['core/group', {
+  tagName: 'li',
+  className: 'group-stretched-link',
   backgroundColor: 'white',
   style: {
     border: {radius: '4px'},
@@ -82,6 +84,7 @@ const template = ({
       },
       ],
       ['core/group', {
+        tagName: 'ul',
         className: 'is-style-space-evenly',
         layout: {
           type: 'flex',
