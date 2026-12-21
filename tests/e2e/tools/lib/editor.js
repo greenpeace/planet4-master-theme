@@ -182,8 +182,13 @@ const addContent = async ({page, editor}, blockContent) => {
  */
 const pickBlockStyle = async ({page}, style) => {
   await page.getByRole('tab', {name: 'Styles'}).click();
+
   const stylePicker = page.locator('.block-editor-block-styles__variants');
-  await stylePicker.locator(`button[aria-label^="${style}"]`).click();
+  const escaped = style.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const option = stylePicker.getByRole('radio', {name: new RegExp(`^${escaped}`)});
+
+  await option.click();
+  await expect(option).toBeChecked();
 };
 
 /**

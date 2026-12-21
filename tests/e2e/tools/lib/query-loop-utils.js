@@ -24,7 +24,7 @@ export async function addListBlock({page, editor}, blockName, itemsPerPage, conf
     await expect(filtersButton).toBeVisible();
     await filtersButton.click();
 
-    const showTaxonomies = page.getByLabel('Show Taxonomies');
+    const showTaxonomies = page.getByLabel('Taxonomies, show');
     await expect(showTaxonomies).toBeVisible();
     await showTaxonomies.click();
 
@@ -32,12 +32,11 @@ export async function addListBlock({page, editor}, blockName, itemsPerPage, conf
     await expect(categories).toBeVisible();
     await categories.fill(config.category);
 
-    await editorSettings.locator(
-      '.components-form-token-field__suggestion', {hasText: config.category}
-    ).click();
-    await expect(editorSettings.locator(
-      '.components-form-token-field__token-text', {hasText: config.category})
-    ).toBeVisible();
+    const categoryOption = page.getByRole('option', {name: config.category, exact: true});
+    await categoryOption.click();
+    await expect(categoryOption).toHaveAttribute('aria-selected', 'true');
+
+    await page.keyboard.press('Escape');
   }
 
   if (config.title) {

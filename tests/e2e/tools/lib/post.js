@@ -113,7 +113,7 @@ async function createPostWithFeaturedImage({page, admin, editor}, params) {
   await page.getByRole('button', {name: 'Set featured image'}).click();
 
   // Check the featured image is correctly assigned.
-  await expect(page.locator('.editor-post-featured-image__preview-image'))
+  await expect(page.locator('.media-edit__thumbnail'))
     .toHaveAttribute('src', new RegExp(fileName[fileName.length - 1]));
 
   return newPost;
