@@ -6,7 +6,7 @@ const {__} = wp.i18n;
 
 export const ImageSidebarField = ({value, setValue, label}) => (
   <div className="components-base-control mb-3">
-    <label className="components-base-control__label mb-2 d-block" htmlFor={value.id}>
+    <label className="mb-2 d-block" htmlFor={value.id}>
       {label}
     </label>
     <MediaUploadCheck>

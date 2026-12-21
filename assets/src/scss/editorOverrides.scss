@@ -151,33 +151,6 @@
   box-shadow: inset 0 0 0 6px;
 }
 
-.edit-post-sidebar {
-  .block-editor-block-styles + .components-base-control {
-    display: none;
-  }
-
-  .components-form-token-field__label {
-    font-weight: bold;
-    text-transform: none;
-  }
-
-  .components-input-control__label {
-    font-size: 13px !important;
-    font-weight: bold !important;
-    text-transform: none !important;
-  }
-
-  // By default all but the first .component-base-control have margin-bottom, causing weird spacing.
-  .components-base-control {
-    margin-bottom: 0;
-
-    .components-base-control__label {
-      font-weight: bold;
-      text-transform: none;
-    }
-  }
-}
-
 .edit-post-visual-editor .editor-block-list__block-edit,
 .edit-post-visual-editor,
 .editor-styles-wrapper {
@@ -186,10 +159,6 @@
   h1, h2, h3, h4, h5 {
     font-family: var(--font-family-heading);
   }
-}
-
-.edit-post-sidebar-header > .components-icon-button.is-toggled {
-  display: none !important;
 }
 
 #icl_div_config {

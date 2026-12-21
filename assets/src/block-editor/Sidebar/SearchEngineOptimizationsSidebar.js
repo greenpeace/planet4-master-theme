@@ -79,7 +79,7 @@ export const SearchEngineOptimizationsSidebar = {
               }
             )}
           </p>
-          <p className="components-base-control__label styled-label">
+          <p className="styled-label">
             {__('Meta Title', 'planet4-master-theme-backend')}
           </p>
           <p className="components-base-control__help styled-help">
@@ -102,7 +102,7 @@ export const SearchEngineOptimizationsSidebar = {
               </div>
             </>}
           />
-          <p className="components-base-control__label styled-label">
+          <p className="styled-label">
             {__('Meta Description', 'planet4-master-theme-backend')}
           </p>
           <p className="components-base-control__help styled-help">
