@@ -94,7 +94,9 @@ const template = ({
           spacing: {
             padding: {
               top: '40px',
+              right: '0px',
               bottom: '56px',
+              left: '0px',
             },
           },
         },
