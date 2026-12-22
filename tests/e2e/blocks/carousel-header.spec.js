@@ -26,34 +26,6 @@ const slides = [
 ];
 
 /**
- * Resolve an attachment's image URL, alt text, and srcset via wp.data,
- * mirroring what the block would populate for a selected image.
- *
- * @param {{Page}} page    Playwright page object
- * @param {number} imageId Attachment post ID
- */
-const getImageDetails = async (page, imageId) => {
-  return page.evaluate(async id => {
-    const imageRecord = await wp.data.resolveSelect('core').getEntityRecord(
-      'postType',
-      'attachment',
-      id
-    );
-
-    const sizes = imageRecord.media_details?.sizes || {};
-    const image_srcset = Object.values(sizes)
-      .map(size => `${size.source_url} ${size.width}w`)
-      .join(',');
-
-    return {
-      image_url: imageRecord.source_url,
-      image_alt: imageRecord.alt_text || '',
-      image_srcset,
-    };
-  }, imageId);
-};
-
-/**
  * Set the Carousel Header block's attributes directly via wp.data,
  * bypassing the block editor UI entirely.
  *
@@ -73,24 +45,33 @@ const setCarouselAttributes = async (page, attributes) => {
   }, attributes);
 };
 
-test('Create and check carousel header block', async ({page, admin, editor}) => {
+test('Create and check carousel header block', async ({page, admin, editor, requestUtils}) => {
   test.slow();
   await createPostWithFeaturedImage({page, admin, editor}, {title: 'Test Carousel', postType: 'page'});
 
   // Add block
   await searchAndInsertBlock({editor, page}, 'planet4-blocks/carousel-header');
 
-  // Resolve each slide's image details (url, alt, srcset) from the attachment record
-  const slideAttributes = await Promise.all(
-    slides.map(async slide => {
-      const imageDetails = await getImageDetails(page, slide.image);
+  const media = await requestUtils.rest({
+    path: '/wp/v2/media',
+    params: {media_type: 'image', per_page: slides.length},
+  });
+  expect(media, 'Not enough images in the media library').toHaveLength(slides.length);
 
-      return {
-        ...slide,
-        ...imageDetails,
-      };
-    })
-  );
+  // Resolve each slide's image details (url, alt, srcset) from the attachment record
+  const slideAttributes = slides.map((slide, index) => {
+    const {id, source_url, alt_text, media_details} = media[index];
+
+    return {
+      ...slide,
+      image: id,
+      image_url: source_url,
+      image_alt: alt_text || '',
+      image_srcset: Object.values(media_details?.sizes || {})
+        .map(size => `${size.source_url} ${size.width}w`)
+        .join(','),
+    };
+  });
 
   await setCarouselAttributes(page, {
     carousel_autoplay: false,
@@ -102,21 +83,18 @@ test('Create and check carousel header block', async ({page, admin, editor}) => 
   await publishPostAndVisit({page, editor});
 
   // Assertions
-  const h2Title1 = await page.innerText('.carousel-captions-wrapper h2');
-  const paragraphDescription1 = await page.innerHTML('.carousel-captions-wrapper p');
-  const ctaButton1 = page.locator('.action-button a').first();
+  const titles = page.locator('.carousel-captions-wrapper h2');
+  const descriptions = page.locator('.carousel-captions-wrapper p');
+  const buttons = page.locator('.action-button a');
 
-  expect(h2Title1).toBe(slides[0].header);
-  expect(paragraphDescription1).toBe(slides[0].description);
-  await expect(ctaButton1).toBeVisible();
+  for (const [index, slide] of slides.entries()) {
+    if (index > 0) {
+      await page.locator('button.carousel-control-next').click();
+    }
 
-  await page.locator('button.carousel-control-next').click();
-
-  const h2Title2 = await page.innerText('.carousel-captions-wrapper h2>>nth=1');
-  const paragraphDescription2 = await page.innerHTML('.carousel-captions-wrapper p>>nth=1');
-  const ctaButton2 = page.locator('.action-button a').nth(1);
-
-  expect(h2Title2).toBe(slides[1].header);
-  expect(paragraphDescription2).toBe(slides[1].description);
-  await expect(ctaButton2).toBeVisible();
+    await expect(titles.nth(index)).toBeVisible();
+    await expect(titles.nth(index)).toHaveText(slide.header);
+    await expect(descriptions.nth(index)).toHaveText(slide.description);
+    await expect(buttons.nth(index)).toBeVisible();
+  }
 });
