@@ -114,6 +114,10 @@ jobs:
           command: npx commitlint -V --from main --to ${CIRCLE_SHA1}
 
   request-instance:
+    # Requires GCLOUD_SERVICE_KEY (base64-encoded JSON key) in the org-global context
+    # for the circleci@planet-4-151612.iam.gserviceaccount.com service account.
+    # If activate-gcloud-account.sh fails with "Invalid JWT Signature", the key
+    # must be regenerated in GCP IAM and updated in CircleCI project/context settings.
     environment:
       GOOGLE_PROJECT_ID: planet-4-151612
       CIRCLE_PROJECT_REPONAME: << pipeline.event.github.repository.name >>
