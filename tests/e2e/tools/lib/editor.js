@@ -187,32 +187,6 @@ const pickBlockStyle = async ({page}, style) => {
 };
 
 /**
- * Open the "Meta Boxes" tab at the bottom of the editor if needed.
- *
- * @param {{Page}} page
- */
-const openMetaBoxesTab = async ({page}) => {
-  const metaBoxesTab = page.getByRole('button', {name: 'Meta Boxes'});
-  if (await metaBoxesTab.getAttribute('aria-expanded') === 'false') {
-    await metaBoxesTab.locator('svg').click();
-    await expect(metaBoxesTab).toHaveAttribute('aria-expanded', 'true');
-  }
-};
-
-/**
- * Close the "Meta Boxes" tab at the bottom of the editor if needed.
- *
- * @param {{Page}} page
- */
-const closeMetaBoxesTab = async ({page}) => {
-  const metaBoxesTab = page.getByRole('button', {name: 'Meta Boxes'});
-  if (await metaBoxesTab.getAttribute('aria-expanded') === 'true') {
-    await metaBoxesTab.locator('svg').click();
-    await expect(metaBoxesTab).toHaveAttribute('aria-expanded', 'false');
-  }
-};
-
-/**
  * Closes the Gutenberg "Welcome to the editor" guide modal if present.
  *
  * @param {{Page}} page
@@ -232,7 +206,5 @@ export {
   searchAndInsertPattern,
   addContent,
   pickBlockStyle,
-  openMetaBoxesTab,
-  closeMetaBoxesTab,
   closeWelcomeGuideIfPresent,
 };
